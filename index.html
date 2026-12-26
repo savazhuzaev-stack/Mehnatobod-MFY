@@ -443,3 +443,134 @@
           <div class="meta">${m.meta}</div>
         </div>
       `).join('');
+      document.getElementById('balBody').innerHTML = d.balance.map((r, i) => {
+        if (r.sec) return `<tr class="sec-row"><td colspan="4">${r.sec}</td></tr>`;
+        return `
+          <tr>
+            <td class="num">${r.n}</td>
+            <td>${r.k}</td>
+            <td class="val">${r.v}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="delBalance(${i})">✕</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('stPop').value = s.pop;
+      document.getElementById('stMale').value = s.male;
+      document.getElementById('stFemale').value = s.female;
+      document.getElementById('stFamilies').value = s.families;
+      document.getElementById('stHomes').value = s.homes;
+      document.getElementById('stLand').value = s.land;
+      document.getElementById('stGarden').value = s.garden;
+      document.getElementById('stRegistry').value = s.registry;
+
+      const c = getCreds();
+      document.getElementById('cfgUser').value = c.user;
+      document.getElementById('cfgPass').value = c.pass;
+    }
+
+    function saveStats() {
+      const d = getData();
+      d.stats = {
+        pop: document.getElementById('stPop').value,
+        male: document.getElementById('stMale').value,
+        female: document.getElementById('stFemale').value,
+        families: document.getElementById('stFamilies').value,
+        homes: document.getElementById('stHomes').value,
+        land: document.getElementById('stLand').value,
+        garden: document.getElementById('stGarden').value,
+        registry: document.getElementById('stRegistry').value
+      };
+      saveData(d);
+      renderAll();
+      document.getElementById('statsMsg').textContent = 'Asosiy raqamlar saqlandi!';
+      setTimeout(() => document.getElementById('statsMsg').textContent = '', 2500);
+    }
+
+    function addStreet() {
+      const name = document.getElementById('newStName').value.trim();
+      const count = document.getElementById('newStCount').value.trim() || '0';
+      const owner = document.getElementById('newStOwner').value.trim() || '—';
+      if (!name) return;
+      const d = getData();
+      d.streets.push({ name, count, owner });
+      saveData(d);
+      document.getElementById('newStName').value = '';
+      document.getElementById('newStCount').value = '';
+      document.getElementById('newStOwner').value = '';
+      renderAll();
+    }
+    function delStreet(i) {
+      const d = getData();
+      d.streets.splice(i, 1);
+      saveData(d);
+      renderAll();
+    }
+
+    function addMember() {
+      const title = document.getElementById('newMemTitle').value.trim();
+      const phone = document.getElementById('newMemPhone').value.trim() || '—';
+      const meta = document.getElementById('newMemMeta').value.trim() || '—';
+      if (!title) return;
+      const d = getData();
+      d.team.push({ title, phone, meta });
+      saveData(d);
+      document.getElementById('newMemTitle').value = '';
+      document.getElementById('newMemPhone').value = '';
+      document.getElementById('newMemMeta').value = '';
+      renderAll();
+    }
+    function delMember(i) {
+      const d = getData();
+      d.team.splice(i, 1);
+      saveData(d);
+      renderAll();
+    }
+
+    function addBalanceRow() {
+      const n = document.getElementById('newBalNum').value.trim();
+      const k = document.getElementById('newBalName').value.trim();
+      const v = document.getElementById('newBalVal').value.trim() || '—';
+      if (!n || !k) return;
+      const d = getData();
+      d.balance.push({ n, k, v });
+      saveData(d);
+      document.getElementById('newBalNum').value = '';
+      document.getElementById('newBalName').value = '';
+      document.getElementById('newBalVal').value = '';
+      renderAll();
+    }
+    function delBalance(i) {
+      const d = getData();
+      d.balance.splice(i, 1);
+      saveData(d);
+      renderAll();
+    }
+
+    function saveCreds() {
+      const user = document.getElementById('cfgUser').value.trim();
+      const pass = document.getElementById('cfgPass').value;
+      if (!user || !pass) return;
+      localStorage.setItem(CRED_KEY, JSON.stringify({ user, pass }));
+      document.getElementById('credMsg').textContent = 'Login va parol yangilandi!';
+      setTimeout(() => document.getElementById('credMsg').textContent = '', 2500);
+    }
+
+    function resetAll() {
+      if (!confirm('Barcha o‘zgarishlarni o‘chirib, boshlang‘ich holatga qaytarasizmi?')) return;
+      localStorage.removeItem(STORE_KEY);
+      renderAll();
+    }
+
+    function filterBalance() {
+      const q = document.getElementById('balSearch').value.toLowerCase().trim();
+      document.querySelectorAll('#balTable tbody tr').forEach(tr => {
+        if (tr.classList.contains('sec-row')) return;
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    if (sessionStorage.getItem(AUTH_KEY) === '1') showApp();
+  </script>
+</body>
+</html>
