@@ -28,34 +28,18 @@
         var(--bg);
       min-height: 100vh;
     }
-
-    /* O'ng tepada alohida Admin tugmalari */
     .admin-top-bar {
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 1000;
-      display: flex;
-      gap: 8px;
-      align-items: center;
+      position: fixed; top: 14px; right: 16px; z-index: 1000;
+      display: flex; gap: 8px; align-items: center;
     }
     .admin-corner-btn {
       border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(13, 59, 35, 0.88);
-      color: #fff;
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-      backdrop-filter: blur(6px);
-      transition: 0.2s ease;
+      background: rgba(13, 59, 35, 0.88); color: #fff;
+      padding: 8px 15px; border-radius: 999px; font-weight: 600;
+      font-size: 0.9rem; cursor: pointer; backdrop-filter: blur(6px);
     }
-    .admin-corner-btn:hover { background: #1a6b42; transform: translateY(-1px); }
     .admin-corner-btn.active { background: #fff; color: var(--primary); }
-    .admin-corner-btn.logout { background: rgba(185, 28, 28, 0.92); border-color: rgba(255,255,255,0.3); }
-    .admin-corner-btn.logout:hover { background: #991b1b; }
+    .admin-corner-btn.logout { background: rgba(185, 28, 28, 0.92); }
 
     header {
       position: relative; overflow: hidden; color: #fff;
@@ -69,9 +53,7 @@
       border: 1px solid rgba(255,255,255,0.35);
       background: rgba(255,255,255,0.16); color: #fff;
       padding: 10px 18px; border-radius: 999px; font-weight: 600; cursor: pointer;
-      transition: 0.2s ease;
     }
-    .tab-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.28); }
     .tab-btn.active { background: #fff; color: var(--primary); }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
@@ -88,10 +70,9 @@
 
     .panel {
       display: none; background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px; animation: fadeIn 0.25s ease;
+      border-radius: 18px; padding: 22px;
     }
     .panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .panel h2 {
       font-size: 1.25rem; color: var(--primary);
       border-left: 4px solid var(--primary-2); padding-left: 10px; margin: 0 0 14px;
@@ -100,7 +81,7 @@
     .streets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .street-card {
       background: var(--accent); border: 1px solid rgba(20,83,50,0.18);
-      border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: start; gap: 8px;
+      border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; gap: 8px;
     }
     .street-card strong { color: var(--primary); display: block; font-size: 1.03rem; }
     .street-card span { color: var(--muted); font-size: 0.9rem; }
@@ -113,138 +94,84 @@
     .role { color: var(--primary); font-weight: 700; }
     .meta { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
 
-    /* Gallery (Lavhalar) */
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .photo-card {
       border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
       background: #fff; display: flex; flex-direction: column;
     }
-    .photo-card img {
-      width: 100%; height: 190px; object-fit: cover; cursor: pointer; display: block;
-    }
+    .photo-card img { width: 100%; height: 190px; object-fit: cover; cursor: pointer; display: block; }
     .photo-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .photo-title { font-weight: 700; color: var(--primary); font-size: 1rem; }
+    .photo-title { font-weight: 700; color: var(--primary); }
     .photo-desc { color: var(--muted); font-size: 0.9rem; }
-    .photo-foot {
-      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.8rem; color: var(--muted); padding-top: 6px;
-    }
-    .empty-msg {
-      text-align: center; color: var(--muted); padding: 28px 12px;
-      border: 1px dashed var(--border); border-radius: 14px; background: #f8faf9;
-    }
+    .photo-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); }
+    .empty-msg { text-align: center; color: var(--muted); padding: 28px 12px; border: 1px dashed var(--border); border-radius: 14px; }
 
     .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .filter-row input {
-      flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 10px;
-      border: 1px solid #cbd5e1; font-size: 0.95rem;
-    }
+    .filter-row input { flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 10px; border: 1px solid #cbd5e1; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
-    th { background: var(--accent); color: var(--primary); position: sticky; top: 0; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+    th { background: var(--accent); color: var(--primary); }
     tr.sec-row td { background: #145332; color: #fff; font-weight: 700; }
-    td.num { font-weight: 700; color: var(--primary); white-space: nowrap; }
-    td.val { font-weight: 600; white-space: nowrap; }
+    td.num { font-weight: 700; color: var(--primary); }
+    td.val { font-weight: 600; }
 
-    .btn {
-      border: none; border-radius: 10px; padding: 10px 16px;
-      font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s ease;
-    }
+    .btn { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-primary:hover { background: var(--primary-2); }
     .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; }
     .btn-danger { background: #fee2e2; color: var(--danger); }
-    .btn-danger:hover { background: #fecaca; }
     .btn-outline { background: var(--accent); color: var(--primary); border: 1px solid var(--border); }
 
-    .admin-section {
-      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      margin-bottom: 18px; background: #f8faf9;
-    }
+    .admin-section { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 18px; background: #f8faf9; }
     .admin-section h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.05rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .form-group { text-align: left; margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.95rem; font-family: inherit;
-    }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; }
     .msg-ok { color: var(--primary-2); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
     .msg-err { color: var(--danger); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
 
-    /* Login Modal */
     #loginModal, #lightboxModal {
       display: none; position: fixed; inset: 0; z-index: 9999;
-      align-items: center; justify-content: center; padding: 16px;
-      background: rgba(13, 59, 35, 0.78);
+      align-items: center; justify-content: center; padding: 16px; background: rgba(13, 59, 35, 0.78);
     }
-    .login-box {
-      background: #fff; border-radius: 20px; padding: 28px 24px;
-      width: 100%; max-width: 380px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-      text-align: center; position: relative;
-    }
-    .login-box h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 6px; }
-    .login-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
-    .close-btn {
-      position: absolute; top: 12px; right: 14px; border: none; background: transparent;
-      font-size: 1.25rem; cursor: pointer; color: var(--muted);
-    }
-    #loginErr { color: var(--danger); font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
-
-    .lightbox-inner { max-width: 920px; width: 100%; text-align: center; color: #fff; position: relative; }
-    .lightbox-inner img { max-width: 100%; max-height: 78vh; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
-    .lightbox-caption { margin-top: 10px; font-size: 0.98rem; }
-    .lightbox-close {
-      position: fixed; top: 18px; right: 22px; background: rgba(255,255,255,0.2);
-      color: #fff; border: none; border-radius: 999px; width: 40px; height: 40px;
-      font-size: 1.2rem; cursor: pointer;
-    }
+    .login-box { background: #fff; border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 380px; text-align: center; position: relative; }
+    .close-btn { position: absolute; top: 12px; right: 14px; border: none; background: transparent; font-size: 1.25rem; cursor: pointer; }
+    #loginErr { color: var(--danger); font-size: 0.88rem; margin-top: 10px; }
+    .lightbox-inner { max-width: 920px; width: 100%; text-align: center; color: #fff; }
+    .lightbox-inner img { max-width: 100%; max-height: 78vh; border-radius: 14px; }
+    .lightbox-close { position: fixed; top: 18px; right: 22px; background: rgba(255,255,255,0.2); color: #fff; border: none; border-radius: 999px; width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; }
 
     .admin-only { display: none; }
     body.is-admin .admin-only { display: inline-block; }
     body.is-admin .admin-only-cell { display: table-cell; }
     .admin-only-cell { display: none; }
-
     footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 16px 40px; }
   </style>
 </head>
 <body>
-
-  <!-- O'NG TEPADA ALOHIDA ADMIN TUGMASI -->
   <div class="admin-top-bar">
     <button class="admin-corner-btn" id="btnAdminOpen" onclick="onAdminBtnClick()">⚙ Admin kirish</button>
     <button class="admin-corner-btn logout admin-only" onclick="logout()">Chiqish</button>
   </div>
 
-  <!-- ADMIN LOGIN MODAL -->
   <div id="loginModal">
     <form class="login-box" onsubmit="doLogin(event)">
       <button type="button" class="close-btn" onclick="closeLogin()">✕</button>
       <h3>Admin kirish</h3>
-      <p>Ma’lumotlarni o‘zgartirish uchun login va parolni kiriting</p>
-      <div class="form-group">
-        <label>Login</label>
-        <input type="text" id="loginUser" placeholder="Login" required autocomplete="username" />
-      </div>
-      <div class="form-group">
-        <label>Parol</label>
-        <input type="password" id="loginPass" placeholder="Parol" required autocomplete="current-password" />
-      </div>
+      <p style="color:var(--muted);font-size:.9rem;margin:6px 0 14px">Login va parolni kiriting</p>
+      <div class="form-group"><label>Login</label><input type="text" id="loginUser" required /></div>
+      <div class="form-group"><label>Parol</label><input type="password" id="loginPass" required /></div>
       <button type="submit" class="btn btn-primary">Kirish</button>
       <div id="loginErr"></div>
     </form>
   </div>
 
-  <!-- LIGHTBOX -->
   <div id="lightboxModal" onclick="closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
     <div class="lightbox-inner" onclick="event.stopPropagation()">
       <img id="lbImg" src="" alt="" />
-      <div class="lightbox-caption" id="lbCaption"></div>
+      <div id="lbCaption" style="margin-top:10px"></div>
     </div>
   </div>
 
@@ -262,29 +189,25 @@
   <main class="container">
     <div class="stats" id="statsBar"></div>
 
-    <!-- KO'CHALAR -->
     <section id="p-streets" class="panel active">
       <h2>Biriktirilgan ko‘chalar va xonadonlar</h2>
       <div class="streets" id="streetsList"></div>
     </section>
 
-    <!-- MFY YETTILIGI -->
     <section id="p-team" class="panel">
       <h2>“Маҳалла еттилиги” аъзолари</h2>
       <div id="teamList"></div>
     </section>
 
-    <!-- LAVHALAR -->
     <section id="p-gallery" class="panel">
       <h2>MFY yettiligi faoliyatidan lavhalar</h2>
       <div class="gallery-grid" id="galleryList"></div>
     </section>
 
-    <!-- BALANS -->
     <section id="p-balance" class="panel">
-      <h2>Balans (01.01.2026 holatiga) — har bir band alohida</h2>
+      <h2>Balans (01.01.2026 holatiga)</h2>
       <div class="filter-row">
-        <input id="balSearch" type="text" placeholder="Band raqami, nomi yoki qiymati bo‘yicha qidirish..." oninput="filterBalance()" />
+        <input id="balSearch" type="text" placeholder="Qidirish..." oninput="filterBalance()" />
       </div>
       <div class="table-wrap">
         <table id="balTable">
@@ -301,111 +224,94 @@
       </div>
     </section>
 
-    <!-- ADMIN PANEL -->
     <section id="p-admin" class="panel">
-      <h2>Admin panel — ma’lumotlarni boshqarish</h2>
-
+      <h2>Admin panel (Supabase bazaga saqlanadi)</h2>
       <div class="admin-section">
-        <h3>1. Asosiy raqamlarni yangilash</h3>
+        <h3>1. Asosiy raqamlar</h3>
         <div class="grid-2">
-          <div class="form-group"><label>Aholi soni</label><input id="stPop" /></div>
+          <div class="form-group"><label>Aholi</label><input id="stPop" /></div>
           <div class="form-group"><label>Erkaklar</label><input id="stMale" /></div>
           <div class="form-group"><label>Ayollar</label><input id="stFemale" /></div>
-          <div class="form-group"><label>Oilalar soni</label><input id="stFamilies" /></div>
-          <div class="form-group"><label>Xonadonlar / tomorqa</label><input id="stHomes" /></div>
+          <div class="form-group"><label>Oilalar</label><input id="stFamilies" /></div>
+          <div class="form-group"><label>Xonadonlar</label><input id="stHomes" /></div>
           <div class="form-group"><label>Umumiy yer (ga)</label><input id="stLand" /></div>
-          <div class="form-group"><label>Tomorqa yer (ga)</label><input id="stGarden" /></div>
+          <div class="form-group"><label>Tomorqa (ga)</label><input id="stGarden" /></div>
           <div class="form-group"><label>Reyestrdagi oilalar</label><input id="stRegistry" /></div>
         </div>
-        <button class="btn btn-outline" onclick="saveStats()">Saqlash</button>
+        <button class="btn btn-outline" onclick="saveStats()">Bazaga saqlash</button>
         <div id="statsMsg" class="msg-ok"></div>
       </div>
 
       <div class="admin-section">
-        <h3>2. Yangi ko‘cha qo‘shish</h3>
+        <h3>2. Yangi ko‘cha</h3>
         <div class="grid-2">
-          <div class="form-group"><label>Ko‘cha nomi</label><input id="newStName" placeholder="Masalan: “Янги ҳаёт” кўчаси" /></div>
-          <div class="form-group"><label>Xonadonlar soni</label><input id="newStCount" type="number" placeholder="Masalan: 55" /></div>
-          <div class="form-group"><label>Mas’ul</label><input id="newStOwner" placeholder="Masalan: Rais" /></div>
+          <div class="form-group"><label>Nomi</label><input id="newStName" /></div>
+          <div class="form-group"><label>Xonadonlar</label><input id="newStCount" type="number" /></div>
+          <div class="form-group"><label>Mas’ul</label><input id="newStOwner" /></div>
         </div>
-        <button class="btn btn-outline" onclick="addStreet()">Ko‘cha qo‘shish</button>
+        <button class="btn btn-outline" onclick="addStreet()">Qo‘shish</button>
       </div>
 
       <div class="admin-section">
-        <h3>3. MFY yettiligiga yangi xodim qo‘shish</h3>
+        <h3>3. Yangi xodim</h3>
         <div class="grid-2">
-          <div class="form-group"><label>Lavozimi va F.I.Sh.</label><input id="newMemTitle" placeholder="Lavozim — F.I.Sh." /></div>
-          <div class="form-group"><label>Telefon raqami</label><input id="newMemPhone" placeholder="+99890-000-00-00" /></div>
-          <div class="form-group"><label>Qo‘shimcha ma’lumot</label><input id="newMemMeta" placeholder="Tug‘ilgan yil, manzil, ko‘cha..." /></div>
+          <div class="form-group"><label>Lavozim va F.I.Sh.</label><input id="newMemTitle" /></div>
+          <div class="form-group"><label>Telefon</label><input id="newMemPhone" /></div>
+          <div class="form-group"><label>Ma’lumot</label><input id="newMemMeta" /></div>
         </div>
-        <button class="btn btn-outline" onclick="addMember()">Xodim qo‘shish</button>
+        <button class="btn btn-outline" onclick="addMember()">Qo‘shish</button>
       </div>
 
       <div class="admin-section">
-        <h3>4. Balansga yangi band qo‘shish</h3>
+        <h3>4. Balansga band qo‘shish</h3>
         <div class="grid-2">
-          <div class="form-group"><label>Band №</label><input id="newBalNum" placeholder="182" /></div>
-          <div class="form-group"><label>Ko‘rsatkich nomi</label><input id="newBalName" placeholder="Yangi ko‘rsatkich" /></div>
-          <div class="form-group"><label>Qiymati</label><input id="newBalVal" placeholder="10" /></div>
+          <div class="form-group"><label>№</label><input id="newBalNum" /></div>
+          <div class="form-group"><label>Ko‘rsatkich</label><input id="newBalName" /></div>
+          <div class="form-group"><label>Qiymat</label><input id="newBalVal" /></div>
         </div>
-        <button class="btn btn-outline" onclick="addBalanceRow()">Band qo‘shish</button>
+        <button class="btn btn-outline" onclick="addBalanceRow()">Qo‘shish</button>
       </div>
 
       <div class="admin-section">
-        <h3>5. Login va parolni o‘zgartirish</h3>
+        <h3>5. Lavhalar (rasm Storage’ga yuklanadi)</h3>
         <div class="grid-2">
-          <div class="form-group"><label>Yangi login</label><input id="cfgUser" /></div>
-          <div class="form-group"><label>Yangi parol</label><input id="cfgPass" type="text" /></div>
+          <div class="form-group"><label>Rasm fayli</label><input type="file" id="photoFile" accept="image/*" /></div>
+          <div class="form-group"><label>Yoki URL</label><input id="photoUrl" /></div>
+          <div class="form-group"><label>Sarlavha</label><input id="photoTitle" /></div>
+          <div class="form-group"><label>Sana</label><input type="date" id="photoDate" /></div>
         </div>
-        <button class="btn btn-outline" onclick="saveCreds()">Login/parolni saqlash</button>
-        <button class="btn btn-danger btn-sm" style="margin-left:8px" onclick="resetAll()">Boshlang‘ich holatga qaytarish</button>
-        <div id="credMsg" class="msg-ok"></div>
-      </div>
-
-      <div class="admin-section">
-        <h3>6. MFY yettiligi faoliyatidan lavhalar (rasm qo‘shish)</h3>
-        <div class="grid-2">
-          <div class="form-group">
-            <label>Rasm fayli (JPG / PNG)</label>
-            <input type="file" id="photoFile" accept="image/*" />
-          </div>
-          <div class="form-group">
-            <label>Yoki rasm havolasi (URL)</label>
-            <input type="text" id="photoUrl" placeholder="https://..." />
-          </div>
-          <div class="form-group">
-            <label>Sarlavha / tadbir nomi</label>
-            <input type="text" id="photoTitle" placeholder="Masalan: Tomorqa ko‘rigi" />
-          </div>
-          <div class="form-group">
-            <label>Sana</label>
-            <input type="date" id="photoDate" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Qisqacha izoh</label>
-          <textarea id="photoDesc" rows="2" placeholder="Faoliyat haqida qisqacha ma’lumot..."></textarea>
-        </div>
+        <div class="form-group"><label>Izoh</label><textarea id="photoDesc" rows="2"></textarea></div>
         <button class="btn btn-outline" onclick="addPhoto()">Lavha qo‘shish</button>
         <div id="photoMsg" class="msg-ok"></div>
         <div id="photoErr" class="msg-err"></div>
       </div>
+
+      <div class="admin-section">
+        <h3>6. Login / parol</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Login</label><input id="cfgUser" /></div>
+          <div class="form-group"><label>Parol</label><input id="cfgPass" /></div>
+        </div>
+        <button class="btn btn-outline" onclick="saveCreds()">Saqlash</button>
+        <div id="credMsg" class="msg-ok"></div>
+      </div>
     </section>
   </main>
 
-  <footer>© 2026 Mehnatobod MFY (Toshloq tumani) — Ombor daftari asosida</footer>
+  <footer>© 2026 Mehnatobod MFY (Toshloq tumani)</footer>
 
   <script>
-    const STORE_KEY = 'mehnatobod_mfy_data_v4';
-    const CRED_KEY  = 'mehnatobod_mfy_cred_v3';
-    const AUTH_KEY  = 'mehnatobod_mfy_auth_v3';
+    const SUPABASE_URL = 'https://odeiamfniuhfukjbbtrt.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ObKhLYbOo_aWHGrCU6ZucA_rPRRq6pH';
+    const BUCKET = 'mfy-gallery';
+    const ROW_ID = 'mehnatobod';
+
+    const CRED_KEY = 'mehnatobod_mfy_cred_v3';
+    const AUTH_KEY = 'mehnatobod_mfy_auth_v3';
     const DEFAULT_CRED = { user: 'admin', pass: 'mehnatobod2026' };
 
     const DEFAULT_DATA = {
-      stats: {
-        pop: '3 256', male: '1 654', female: '1 602',
-        families: '714', homes: '632', land: '121', garden: '48', registry: '72'
-      },
+      stats: { pop: '3 256', male: '1 654', female: '1 602', families: '714', homes: '632', land: '121', garden: '48', registry: '72' },
       streets: [
         { name: '“Осиё” кўчаси', count: '109', owner: 'Rais' },
         { name: '“Маъшал” кўчаси', count: '108', owner: 'Hokim yordamchisi' },
@@ -415,128 +321,94 @@
         { name: '“Райхон” кўчаси', count: '41', owner: 'Soliq inspektori' }
       ],
       team: [
-        { title: '1. Маҳалла раиси — Махкамов Абдусаттор Эгамбердиевич', phone: '+99877-008-07-80', meta: '1980 йил, Тошлоқ тумани · Тайинланган: 27.12.2025 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 46-уй · Ko‘cha: “Осиё” (109)' },
-        { title: '2. Ҳоким ёрдамчиси — Авазхўжаев Фаррух Нормаджон ўғли', phone: '+99833-425-13-13', meta: '1998 йил, Тошлоқ тумани · Тайинланган: 19.04.2025 й. · Манзил: “Чек” МФЙ, Истиқбол 2-тор кўчаси, 3-уй · Ko‘cha: “Маъшал” (108)' },
-        { title: '3. Хотин-қизлар фаоли — Мирзакаримова Қундузхон Машрабовна', phone: '+99899-408-72-25', meta: '1971 йил, Тошлоқ тумани · Тайинланган: 03.09.2022 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 26-уй · Ko‘cha: “Миришкор” (104)' },
-        { title: '4. Ёшлар етакчиси — Ўсаралиев Жамшидбек Хомидович', phone: '+99899-644-58-93', meta: '1991 йил, Тошлоқ тумани · Тайинланган: 19.01.2022 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 65-уй · Ko‘cha: “Тараннум” (64)' },
-        { title: '5. Профилактика инспектори — Мамажонов Фаррухбек Ботиржон ўғли', phone: '+99877-375-23-23', meta: '1991 йил, Тошлоқ тумани · Тайинланган: 28.03.2020 й. · Манзил: Фарғона шаҳар · Ko‘cha: “Хушнуд” (109)' },
-        { title: '6. Ижтимоий ходим — Алиқулова Гулноза Азимжоновна', phone: '+99899-787-60-73', meta: '1973 йил, Тошлоқ тумани · Тайинланган (hujjatda): 16.12.1924 й. · Манзил: “Найманбўстон” МФЙ, Катта кўчаси, 54-уй' },
-        { title: '7. Солиқ инспектори — Рустамов Ойбек Рустам ўғли', phone: '+99890-835-98-99', meta: 'Фар-она туман · Тайинланган: 08.11.2025 й. · Манзил: Фар-она тумани, “Зилол” МФЙ, Мустақиллик кўчаси, 363-уй · Ko‘cha: “Райхон” (41)' }
+        { title: '1. Маҳалла раиси — Махкамов Абдусаттор Эгамбердиевич', phone: '+99877-008-07-80', meta: '1980 йил, Тошлоқ тумани · Ko‘cha: “Осиё” (109)' },
+        { title: '2. Ҳоким ёрдамчиси — Авазхўжаев Фаррух Нормаджон ўғли', phone: '+99833-425-13-13', meta: '1998 йил, Тошлоқ тумани · Ko‘cha: “Маъшал” (108)' }
       ],
       gallery: [],
       balance: [
-        { sec: 'I. Маҳалла ҳақида умумий маълумот' },
-        { n: '1', k: 'Маҳалла ташкил топган йили', v: '—' },
-        { n: '2', k: 'Умумий ер майдони (гектар)', v: '121' },
-        { n: '3', k: 'Ихтисослашуви (драйвери)', v: 'Қишлоқ хўжалик ва чорвачилик' },
-        { n: '5', k: 'Кўчалар сони (а+б+с)', v: '6' },
-        { n: '9', k: 'Якка тартибдаги уйлар сони', v: '632' },
-        { n: '11', k: 'Хонадонлар сони', v: '632' },
-        { n: '13', k: 'Оилалар сони', v: '714' },
-        { n: '16', k: 'Томорқаси бор хонадонлар сони', v: '632' },
-        { n: '17', k: 'Умумий томорқа майдони (га)', v: '48' },
-        { n: '18', k: 'Томорқадан 3 марта ҳосил оладиган хонадонлар сони', v: '125' },
-        { n: '20', k: 'Ижара асосида олинган ерлари бор хонадонлар', v: '225' },
-        { n: '22', k: '2026 йил кўчат экиш режаси (жами)', v: '2500' },
-        { sec: 'II. Демографик кўрсаткичлар' },
-        { n: '25', k: 'Аҳоли сони', v: '3256' },
-        { n: '26', k: 'Эркаклар', v: '1654' },
-        { n: '27', k: 'Аёллар', v: '1602' },
-        { n: '28', k: 'Мактаб ёшигача бўлган болалар (0–6 ёш)', v: '283' },
-        { n: '29', k: 'Вояга етмаганлар (0–18 ёш)', v: '846' },
-        { n: '30', k: 'Ёшлар (14–30 ёш)', v: '842' },
-        { n: '31', k: 'Кексалар (60 ёш ва ундан катталар)', v: '619' },
-        { sec: 'III. Аҳолининг этник таркиби (жами 3256)' },
-        { n: '32', k: 'Ўзбек', v: '3246' },
-        { n: '34', k: 'Рус', v: '2' },
-        { n: '35', k: 'Қирғиз', v: '3' },
-        { n: '39', k: 'Татар', v: '5' },
-        { sec: 'IV. Аҳолининг ижтимоий ҳолати' },
-        { n: '43', k: 'Пенсионерлар', v: '532' },
-        { n: '44', k: 'Шундан, аёл пенсионерлар', v: '318' },
-        { n: '45', k: 'Боқувчисини йўқотган оилалар', v: '21' },
-        { n: '50', k: 'Ногиронлиги бор фуқаролар (1, 2, 3-гуруҳ)', v: '74' },
-        { n: '55', k: '“Ёшлар дафтари”га киритилган ёшлар', v: '8' },
-        { n: '56', k: 'Эҳтиёжманд “Уникал” оилалар сони', v: '18' },
-        { n: '58', k: 'Жами реестрлардаги оилалар сони (а+б)', v: '72' },
-        { n: '60', k: 'а) “Ижтимоий ҳимоя ягона реестри”даги оилалар', v: '42' },
-        { n: '62', k: 'б) “Камбағал оилалар реестри”даги оилалар', v: '30' },
-        { sec: 'V. Аҳоли бандлиги' },
-        { n: '67', k: 'Ишсизлар', v: '23' },
-        { n: '68', k: 'Ишсиз ёшлар', v: '5' },
-        { n: '69', k: 'Ишсиз хотин-қизлар', v: '18' },
-        { n: '71', k: 'Меҳнат мигрантлари сони', v: '57' },
-        { n: '74', k: 'Меҳнат миграциясидан қайтганлар', v: '12' },
-        { sec: 'VI–XV. Бошқа кўрсаткичлар' },
-        { n: '79', k: 'Низоли оилалар сони', v: '9' },
-        { n: '83', k: 'Содир этилган жиноятлар (2025/2026)', v: '4' },
-        { n: '90', k: 'Мактабгача таълим муассасалари (боғча)', v: '2' },
-        { n: '92', k: 'Умумтаълим мактаблари', v: '1' },
-        { n: '109', k: 'Тиббиёт муассасалари (ОП/ҚВП)', v: '1' },
-        { n: '139', k: 'Жами ички йўллар (км)', v: '6' },
-        { n: '149', k: 'Трансформаторлар', v: '15' },
-        { n: '155', k: 'Марказлашган ичимлик суви билан таъминланган хонадонлар', v: '451' },
-        { n: '160', k: 'Табиий газ мавжуд бўлмаган хонадонлар', v: '632' },
-        { n: '162', k: 'Кўмирдан фойдаланадиган хонадонлар', v: '632' },
-        { n: '172', k: 'Фуқаролар йиғини Кенгаши аъзолари', v: '15' }
+        { sec: 'I. Asosiy ko‘rsatkichlar' },
+        { n: '11', k: 'Xonadonlar soni', v: '632' },
+        { n: '25', k: 'Aholi soni', v: '3256' },
+        { n: '58', k: 'Reyestrdagi oilalar', v: '72' }
       ]
     };
 
+    let stateData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
     function isAdmin() { return sessionStorage.getItem(AUTH_KEY) === '1'; }
     function getCreds() {
-      try { return JSON.parse(localStorage.getItem(CRED_KEY)) || DEFAULT_CRED; }
-      catch { return DEFAULT_CRED; }
+      try { return JSON.parse(localStorage.getItem(CRED_KEY)) || DEFAULT_CRED; } catch { return DEFAULT_CRED; }
     }
-    function getData() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORE_KEY));
-        if (!parsed) return JSON.parse(JSON.stringify(DEFAULT_DATA));
-        if (!Array.isArray(parsed.gallery)) parsed.gallery = [];
-        return parsed;
-      } catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
-    function saveData(d) { localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
 
-    function onAdminBtnClick() {
-      if (isAdmin()) {
-        openPanel('p-admin', null);
-      } else {
-        document.getElementById('loginErr').textContent = '';
-        document.getElementById('loginModal').style.display = 'flex';
-      }
-    }
-    function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
-    function doLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('loginUser').value.trim();
-      const p = document.getElementById('loginPass').value;
-      const c = getCreds();
-      if (u === c.user && p === c.pass) {
-        sessionStorage.setItem(AUTH_KEY, '1');
-        closeLogin();
-        applyRoleUI();
-        openPanel('p-admin', null);
-      } else {
-        document.getElementById('loginErr').textContent = 'Login yoki parol noto‘g‘ri!';
-      }
-    }
-    function logout() {
-      sessionStorage.removeItem(AUTH_KEY);
-      applyRoleUI();
-      openPanel('p-streets', document.querySelector('.tab-btn'));
-    }
-    function applyRoleUI() {
-      const admin = isAdmin();
-      document.body.classList.toggle('is-admin', admin);
-      const adminBtn = document.getElementById('btnAdminOpen');
-      adminBtn.textContent = admin ? '⚙ Admin panel' : '⚙ Admin kirish';
-      adminBtn.classList.toggle('active', admin && document.getElementById('p-admin').classList.contains('active'));
-      if (!admin && document.getElementById('p-admin').classList.contains('active')) {
-        openPanel('p-streets', document.querySelector('.tab-btn'));
+    async function loadFromCloud() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/mfy_portal?id=eq.${ROW_ID}&select=data`, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        if (rows[0]?.data) {
+          stateData = { ...DEFAULT_DATA, ...rows[0].data };
+          stateData.gallery = Array.isArray(stateData.gallery) ? stateData.gallery : [];
+        }
       }
       renderAll();
     }
 
+    async function saveToCloud() {
+      renderAll();
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/mfy_portal?on_conflict=id`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify([{ id: ROW_ID, data: stateData, updated_at: new Date().toISOString() }])
+      });
+      if (!res.ok) alert('Bazaga saqlashda xatolik: ' + (await res.text()));
+    }
+
+    async function uploadImageToStorage(file) {
+      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${safeName}`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': file.type || 'image/jpeg',
+          'x-upsert': 'true'
+        },
+        body: file
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${safeName}`;
+    }
+
+    function onAdminBtnClick() {
+      if (isAdmin()) openPanel('p-admin', null);
+      else { document.getElementById('loginErr').textContent = ''; document.getElementById('loginModal').style.display = 'flex'; }
+    }
+    function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
+    function doLogin(e) {
+      e.preventDefault();
+      const c = getCreds();
+      if (document.getElementById('loginUser').value.trim() === c.user && document.getElementById('loginPass').value === c.pass) {
+        sessionStorage.setItem(AUTH_KEY, '1'); closeLogin(); applyRoleUI(); openPanel('p-admin', null);
+      } else document.getElementById('loginErr').textContent = 'Login yoki parol noto‘g‘ri!';
+    }
+    function logout() { sessionStorage.removeItem(AUTH_KEY); applyRoleUI(); openPanel('p-streets', document.querySelector('.tab-btn')); }
+    function applyRoleUI() {
+      const admin = isAdmin();
+      document.body.classList.toggle('is-admin', admin);
+      const b = document.getElementById('btnAdminOpen');
+      b.textContent = admin ? '⚙ Admin panel' : '⚙ Admin kirish';
+      if (!admin && document.getElementById('p-admin').classList.contains('active')) openPanel('p-streets', document.querySelector('.tab-btn'));
+      renderAll();
+    }
     function openPanel(id, btn) {
       if (id === 'p-admin' && !isAdmin()) { onAdminBtnClick(); return; }
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -546,270 +418,121 @@
       document.getElementById('btnAdminOpen').classList.toggle('active', id === 'p-admin');
     }
 
-    function esc(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
     function renderAll() {
-      const d = getData();
-      const s = d.stats;
-      const admin = isAdmin();
-
+      const s = stateData.stats, admin = isAdmin();
       document.getElementById('statsBar').innerHTML = `
         <div class="stat"><strong>${esc(s.pop)}</strong><span>Aholi (${esc(s.male)} E / ${esc(s.female)} A)</span></div>
-        <div class="stat"><strong>${esc(s.families)}</strong><span>Oilalar soni</span></div>
-        <div class="stat"><strong>${esc(s.homes)}</strong><span>Xonadonlar / tomorqa</span></div>
-        <div class="stat"><strong>${esc(s.land)} ga</strong><span>Umumiy yer (${esc(s.garden)} ga tomorqa)</span></div>
+        <div class="stat"><strong>${esc(s.families)}</strong><span>Oilalar</span></div>
+        <div class="stat"><strong>${esc(s.homes)}</strong><span>Xonadonlar</span></div>
+        <div class="stat"><strong>${esc(s.land)} ga</strong><span>Yer (${esc(s.garden)} ga tomorqa)</span></div>
         <div class="stat"><strong>${esc(s.registry)}</strong><span>Reyestrdagi oilalar</span></div>
       `;
-
-      document.getElementById('streetsList').innerHTML = d.streets.map((st, i) => `
+      document.getElementById('streetsList').innerHTML = stateData.streets.map((st, i) => `
         <div class="street-card">
-          <div><strong>${esc(st.name)}</strong><span>${esc(st.count)} ta xonadon · ${esc(st.owner)}</span></div>
-          ${admin ? `<button class="btn btn-danger btn-sm" title="O‘chirish" onclick="delStreet(${i})">✕</button>` : ''}
+          <div><strong>${esc(st.name)}</strong><span>${esc(st.count)} ta · ${esc(st.owner)}</span></div>
+          ${admin ? `<button class="btn btn-danger btn-sm" onclick="delStreet(${i})">✕</button>` : ''}
         </div>
       `).join('');
-
-      document.getElementById('teamList').innerHTML = d.team.map((m, i) => `
+      document.getElementById('teamList').innerHTML = stateData.team.map((m, i) => `
         <div class="member-card">
-          <div class="member-top">
-            <span class="role">${esc(m.title)}</span>
-            <div>
-              <strong style="margin-right:8px">${esc(m.phone)}</strong>
-              ${admin ? `<button class="btn btn-danger btn-sm" onclick="delMember(${i})">O‘chirish</button>` : ''}
-            </div>
-          </div>
+          <div class="member-top"><span class="role">${esc(m.title)}</span>
+          <div><strong style="margin-right:8px">${esc(m.phone)}</strong>${admin ? `<button class="btn btn-danger btn-sm" onclick="delMember(${i})">O‘chirish</button>` : ''}</div></div>
           <div class="meta">${esc(m.meta)}</div>
         </div>
       `).join('');
-
-      if (!d.gallery.length) {
-        document.getElementById('galleryList').innerHTML = `<div class="empty-msg">Hozircha lavhalar qo‘shilmagan. Admin panel orqali rasm joylashingiz mumkin.</div>`;
-      } else {
-        document.getElementById('galleryList').innerHTML = d.gallery.map((g, i) => `
-          <div class="photo-card">
-            <img src="${esc(g.src)}" alt="${esc(g.title)}" onclick="openLightbox(${i})" />
-            <div class="photo-body">
-              <div class="photo-title">${esc(g.title || 'Faoliyat lavhasi')}</div>
-              ${g.desc ? `<div class="photo-desc">${esc(g.desc)}</div>` : ''}
-              <div class="photo-foot">
-                <span>${esc(g.date || '')}</span>
-                ${admin ? `<button class="btn btn-danger btn-sm" onclick="delPhoto(${i})">O‘chirish</button>` : ''}
+      document.getElementById('galleryList').innerHTML = stateData.gallery.length
+        ? stateData.gallery.map((g, i) => `
+            <div class="photo-card">
+              <img src="${esc(g.src)}" alt="${esc(g.title)}" onclick="openLightbox(${i})" />
+              <div class="photo-body">
+                <div class="photo-title">${esc(g.title || 'Lavha')}</div>
+                ${g.desc ? `<div class="photo-desc">${esc(g.desc)}</div>` : ''}
+                <div class="photo-foot"><span>${esc(g.date || '')}</span>${admin ? `<button class="btn btn-danger btn-sm" onclick="delPhoto(${i})">O‘chirish</button>` : ''}</div>
               </div>
             </div>
-          </div>
-        `).join('');
-      }
-
-      document.getElementById('balBody').innerHTML = d.balance.map((r, i) => {
-        if (r.sec) return `<tr class="sec-row"><td colspan="${admin ? 4 : 3}">${esc(r.sec)}</td></tr>`;
-        return `
-          <tr>
-            <td class="num">${esc(r.n)}</td>
-            <td>${esc(r.k)}</td>
-            <td class="val">${esc(r.v)}</td>
-            ${admin ? `<td><button class="btn btn-danger btn-sm" onclick="delBalance(${i})">✕</button></td>` : ''}
-          </tr>
-        `;
-      }).join('');
-
+          `).join('')
+        : `<div class="empty-msg">Hozircha lavhalar yo‘q.</div>`;
+      document.getElementById('balBody').innerHTML = stateData.balance.map((r, i) => r.sec
+        ? `<tr class="sec-row"><td colspan="${admin ? 4 : 3}">${esc(r.sec)}</td></tr>`
+        : `<tr><td class="num">${esc(r.n)}</td><td>${esc(r.k)}</td><td class="val">${esc(r.v)}</td>${admin ? `<td><button class="btn btn-danger btn-sm" onclick="delBalance(${i})">✕</button></td>` : ''}</tr>`
+      ).join('');
       if (admin) {
-        document.getElementById('stPop').value = s.pop;
-        document.getElementById('stMale').value = s.male;
-        document.getElementById('stFemale').value = s.female;
-        document.getElementById('stFamilies').value = s.families;
-        document.getElementById('stHomes').value = s.homes;
-        document.getElementById('stLand').value = s.land;
-        document.getElementById('stGarden').value = s.garden;
-        document.getElementById('stRegistry').value = s.registry;
-        const c = getCreds();
-        document.getElementById('cfgUser').value = c.user;
-        document.getElementById('cfgPass').value = c.pass;
+        stPop.value = s.pop; stMale.value = s.male; stFemale.value = s.female; stFamilies.value = s.families;
+        stHomes.value = s.homes; stLand.value = s.land; stGarden.value = s.garden; stRegistry.value = s.registry;
+        const c = getCreds(); cfgUser.value = c.user; cfgPass.value = c.pass;
       }
     }
 
-    function openLightbox(i) {
-      const g = getData().gallery[i];
-      if (!g) return;
-      document.getElementById('lbImg').src = g.src;
-      document.getElementById('lbCaption').textContent = `${g.title || ''} ${g.date ? '(' + g.date + ')' : ''} — ${g.desc || ''}`.trim();
-      document.getElementById('lightboxModal').style.display = 'flex';
+    async function saveStats() {
+      if (!isAdmin()) return;
+      stateData.stats = {
+        pop: stPop.value, male: stMale.value, female: stFemale.value, families: stFamilies.value,
+        homes: stHomes.value, land: stLand.value, garden: stGarden.value, registry: stRegistry.value
+      };
+      await saveToCloud();
+      statsMsg.textContent = 'Bazaga saqlandi!';
+      setTimeout(() => statsMsg.textContent = '', 2500);
     }
-    function closeLightbox() { document.getElementById('lightboxModal').style.display = 'none'; }
-
-    function compressFile(file, maxW = 900, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+    async function addStreet() {
+      if (!isAdmin() || !newStName.value.trim()) return;
+      stateData.streets.push({ name: newStName.value.trim(), count: newStCount.value.trim() || '0', owner: newStOwner.value.trim() || '—' });
+      newStName.value = newStCount.value = newStOwner.value = '';
+      await saveToCloud();
     }
+    async function delStreet(i) { if (isAdmin()) { stateData.streets.splice(i, 1); await saveToCloud(); } }
+    async function addMember() {
+      if (!isAdmin() || !newMemTitle.value.trim()) return;
+      stateData.team.push({ title: newMemTitle.value.trim(), phone: newMemPhone.value.trim() || '—', meta: newMemMeta.value.trim() || '—' });
+      newMemTitle.value = newMemPhone.value = newMemMeta.value = '';
+      await saveToCloud();
+    }
+    async function delMember(i) { if (isAdmin()) { stateData.team.splice(i, 1); await saveToCloud(); } }
+    async function addBalanceRow() {
+      if (!isAdmin() || !newBalNum.value.trim() || !newBalName.value.trim()) return;
+      stateData.balance.push({ n: newBalNum.value.trim(), k: newBalName.value.trim(), v: newBalVal.value.trim() || '—' });
+      newBalNum.value = newBalName.value = newBalVal.value = '';
+      await saveToCloud();
+    }
+    async function delBalance(i) { if (isAdmin()) { stateData.balance.splice(i, 1); await saveToCloud(); } }
 
     async function addPhoto() {
       if (!isAdmin()) return;
-      const fileInput = document.getElementById('photoFile');
-      const urlVal = document.getElementById('photoUrl').value.trim();
-      const title = document.getElementById('photoTitle').value.trim();
-      const date = document.getElementById('photoDate').value;
-      const desc = document.getElementById('photoDesc').value.trim();
-      const msgEl = document.getElementById('photoMsg');
-      const errEl = document.getElementById('photoErr');
-      msgEl.textContent = ''; errEl.textContent = '';
-
-      let src = urlVal;
-      if (fileInput.files && fileInput.files[0]) {
-        try { src = await compressFile(fileInput.files[0]); }
-        catch { errEl.textContent = 'Rasmni o‘qishda xatolik yuz berdi.'; return; }
+      photoMsg.textContent = photoErr.textContent = '';
+      let src = photoUrl.value.trim();
+      if (photoFile.files?.[0]) {
+        try { src = await uploadImageToStorage(photoFile.files[0]); }
+        catch (e) { photoErr.textContent = 'Storage yuklash xatosi: ' + e.message; return; }
       }
-      if (!src) { errEl.textContent = 'Rasm faylini tanlang yoki havola kiriting.'; return; }
-
-      const d = getData();
-      d.gallery.unshift({ src, title, date, desc });
-      try { saveData(d); }
-      catch { errEl.textContent = 'Brauzer xotirasi to‘ldi. Kichikroq rasm yoki URL havola ishlating.'; return; }
-      fileInput.value = '';
-      document.getElementById('photoUrl').value = '';
-      document.getElementById('photoTitle').value = '';
-      document.getElementById('photoDate').value = '';
-      document.getElementById('photoDesc').value = '';
-      renderAll();
-      msgEl.textContent = 'Lavha qo‘shildi!';
-      setTimeout(() => msgEl.textContent = '', 2500);
+      if (!src) { photoErr.textContent = 'Rasm fayli yoki URL kiriting.'; return; }
+      stateData.gallery.unshift({ src, title: photoTitle.value.trim(), date: photoDate.value, desc: photoDesc.value.trim() });
+      photoFile.value = photoUrl.value = photoTitle.value = photoDate.value = photoDesc.value = '';
+      await saveToCloud();
+      photoMsg.textContent = 'Lavha bazaga qo‘shildi!';
+      setTimeout(() => photoMsg.textContent = '', 2500);
     }
-
-    function delPhoto(i) {
-      if (!isAdmin()) return;
-      const d = getData();
-      d.gallery.splice(i, 1);
-      saveData(d);
-      renderAll();
-    }
-
-    function saveStats() {
-      if (!isAdmin()) return;
-      const d = getData();
-      d.stats = {
-        pop: document.getElementById('stPop').value,
-        male: document.getElementById('stMale').value,
-        female: document.getElementById('stFemale').value,
-        families: document.getElementById('stFamilies').value,
-        homes: document.getElementById('stHomes').value,
-        land: document.getElementById('stLand').value,
-        garden: document.getElementById('stGarden').value,
-        registry: document.getElementById('stRegistry').value
-      };
-      saveData(d);
-      renderAll();
-      document.getElementById('statsMsg').textContent = 'Asosiy raqamlar saqlandi!';
-      setTimeout(() => document.getElementById('statsMsg').textContent = '', 2500);
-    }
-
-    function addStreet() {
-      if (!isAdmin()) return;
-      const name = document.getElementById('newStName').value.trim();
-      const count = document.getElementById('newStCount').value.trim() || '0';
-      const owner = document.getElementById('newStOwner').value.trim() || '—';
-      if (!name) return;
-      const d = getData();
-      d.streets.push({ name, count, owner });
-      saveData(d);
-      document.getElementById('newStName').value = '';
-      document.getElementById('newStCount').value = '';
-      document.getElementById('newStOwner').value = '';
-      renderAll();
-    }
-    function delStreet(i) {
-      if (!isAdmin()) return;
-      const d = getData();
-      d.streets.splice(i, 1);
-      saveData(d);
-      renderAll();
-    }
-
-    function addMember() {
-      if (!isAdmin()) return;
-      const title = document.getElementById('newMemTitle').value.trim();
-      const phone = document.getElementById('newMemPhone').value.trim() || '—';
-      const meta = document.getElementById('newMemMeta').value.trim() || '—';
-      if (!title) return;
-      const d = getData();
-      d.team.push({ title, phone, meta });
-      saveData(d);
-      document.getElementById('newMemTitle').value = '';
-      document.getElementById('newMemPhone').value = '';
-      document.getElementById('newMemMeta').value = '';
-      renderAll();
-    }
-    function delMember(i) {
-      if (!isAdmin()) return;
-      const d = getData();
-      d.team.splice(i, 1);
-      saveData(d);
-      renderAll();
-    }
-
-    function addBalanceRow() {
-      if (!isAdmin()) return;
-      const n = document.getElementById('newBalNum').value.trim();
-      const k = document.getElementById('newBalName').value.trim();
-      const v = document.getElementById('newBalVal').value.trim() || '—';
-      if (!n || !k) return;
-      const d = getData();
-      d.balance.push({ n, k, v });
-      saveData(d);
-      document.getElementById('newBalNum').value = '';
-      document.getElementById('newBalName').value = '';
-      document.getElementById('newBalVal').value = '';
-      renderAll();
-    }
-    function delBalance(i) {
-      if (!isAdmin()) return;
-      const d = getData();
-      d.balance.splice(i, 1);
-      saveData(d);
-      renderAll();
-    }
+    async function delPhoto(i) { if (isAdmin()) { stateData.gallery.splice(i, 1); await saveToCloud(); } }
 
     function saveCreds() {
-      if (!isAdmin()) return;
-      const user = document.getElementById('cfgUser').value.trim();
-      const pass = document.getElementById('cfgPass').value;
-      if (!user || !pass) return;
-      localStorage.setItem(CRED_KEY, JSON.stringify({ user, pass }));
-      document.getElementById('credMsg').textContent = 'Login va parol yangilandi!';
-      setTimeout(() => document.getElementById('credMsg').textContent = '', 2500);
+      if (!isAdmin() || !cfgUser.value.trim() || !cfgPass.value) return;
+      localStorage.setItem(CRED_KEY, JSON.stringify({ user: cfgUser.value.trim(), pass: cfgPass.value }));
+      credMsg.textContent = 'Yangilandi!';
+      setTimeout(() => credMsg.textContent = '', 2500);
     }
-
-    function resetAll() {
-      if (!isAdmin()) return;
-      if (!confirm('Barcha o‘zgarishlarni o‘chirib, boshlang‘ich holatga qaytarasizmi?')) return;
-      localStorage.removeItem(STORE_KEY);
-      renderAll();
+    function openLightbox(i) {
+      const g = stateData.gallery[i]; if (!g) return;
+      lbImg.src = g.src; lbCaption.textContent = `${g.title || ''} ${g.date || ''} ${g.desc || ''}`.trim();
+      lightboxModal.style.display = 'flex';
     }
-
+    function closeLightbox() { lightboxModal.style.display = 'none'; }
     function filterBalance() {
-      const q = document.getElementById('balSearch').value.toLowerCase().trim();
+      const q = balSearch.value.toLowerCase().trim();
       document.querySelectorAll('#balTable tbody tr').forEach(tr => {
-        if (tr.classList.contains('sec-row')) return;
-        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+        if (!tr.classList.contains('sec-row')) tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
       });
     }
 
     applyRoleUI();
+    loadFromCloud();
   </script>
 </body>
 </html>
