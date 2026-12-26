@@ -29,9 +29,37 @@
       min-height: 100vh;
     }
 
+    /* O'ng tepada alohida Admin tugmalari */
+    .admin-top-bar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .admin-corner-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(13, 59, 35, 0.88);
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(6px);
+      transition: 0.2s ease;
+    }
+    .admin-corner-btn:hover { background: #1a6b42; transform: translateY(-1px); }
+    .admin-corner-btn.active { background: #fff; color: var(--primary); }
+    .admin-corner-btn.logout { background: rgba(185, 28, 28, 0.92); border-color: rgba(255,255,255,0.3); }
+    .admin-corner-btn.logout:hover { background: #991b1b; }
+
     header {
       position: relative; overflow: hidden; color: #fff;
-      padding: 40px 20px 32px; text-align: center;
+      padding: 54px 20px 34px; text-align: center;
       background: linear-gradient(135deg, #0d3b23, #1a6b42, #2b945e);
     }
     header h1 { font-size: 2rem; margin-bottom: 8px; }
@@ -45,7 +73,6 @@
     }
     .tab-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.28); }
     .tab-btn.active { background: #fff; color: var(--primary); }
-    .tab-btn.logout { background: rgba(185,28,28,0.85); border-color: rgba(255,255,255,0.25); }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
     .stats {
@@ -187,6 +214,12 @@
 </head>
 <body>
 
+  <!-- O'NG TEPADA ALOHIDA ADMIN TUGMASI -->
+  <div class="admin-top-bar">
+    <button class="admin-corner-btn" id="btnAdminOpen" onclick="onAdminBtnClick()">⚙ Admin kirish</button>
+    <button class="admin-corner-btn logout admin-only" onclick="logout()">Chiqish</button>
+  </div>
+
   <!-- ADMIN LOGIN MODAL -->
   <div id="loginModal">
     <form class="login-box" onsubmit="doLogin(event)">
@@ -223,8 +256,6 @@
       <button class="tab-btn" onclick="openPanel('p-team', this)">MFY yettiligi</button>
       <button class="tab-btn" onclick="openPanel('p-gallery', this)">Lavhalar</button>
       <button class="tab-btn" onclick="openPanel('p-balance', this)">Balans (I–XV bo‘limlar)</button>
-      <button class="tab-btn" id="btnAdminOpen" onclick="onAdminBtnClick()">⚙ Admin kirish</button>
-      <button class="tab-btn logout admin-only" onclick="logout()">Admin chiqish</button>
     </div>
   </header>
 
@@ -464,13 +495,11 @@
         return parsed;
       } catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
     }
-    function saveData(d) {
-      localStorage.setItem(STORE_KEY, JSON.stringify(d));
-    }
+    function saveData(d) { localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
 
     function onAdminBtnClick() {
       if (isAdmin()) {
-        openPanel('p-admin', document.getElementById('btnAdminOpen'));
+        openPanel('p-admin', null);
       } else {
         document.getElementById('loginErr').textContent = '';
         document.getElementById('loginModal').style.display = 'flex';
@@ -486,7 +515,7 @@
         sessionStorage.setItem(AUTH_KEY, '1');
         closeLogin();
         applyRoleUI();
-        openPanel('p-admin', document.getElementById('btnAdminOpen'));
+        openPanel('p-admin', null);
       } else {
         document.getElementById('loginErr').textContent = 'Login yoki parol noto‘g‘ri!';
       }
@@ -499,7 +528,9 @@
     function applyRoleUI() {
       const admin = isAdmin();
       document.body.classList.toggle('is-admin', admin);
-      document.getElementById('btnAdminOpen').textContent = admin ? '⚙ Admin panel' : '⚙ Admin kirish';
+      const adminBtn = document.getElementById('btnAdminOpen');
+      adminBtn.textContent = admin ? '⚙ Admin panel' : '⚙ Admin kirish';
+      adminBtn.classList.toggle('active', admin && document.getElementById('p-admin').classList.contains('active'));
       if (!admin && document.getElementById('p-admin').classList.contains('active')) {
         openPanel('p-streets', document.querySelector('.tab-btn'));
       }
@@ -512,6 +543,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       if (btn) btn.classList.add('active');
+      document.getElementById('btnAdminOpen').classList.toggle('active', id === 'p-admin');
     }
 
     function esc(str) {
@@ -647,12 +679,8 @@
 
       const d = getData();
       d.gallery.unshift({ src, title, date, desc });
-      try {
-        saveData(d);
-      } catch {
-        errEl.textContent = 'Brauzer xotirasi to‘ldi. Kichikroq rasm yoki URL havola ishlating.';
-        return;
-      }
+      try { saveData(d); }
+      catch { errEl.textContent = 'Brauzer xotirasi to‘ldi. Kichikroq rasm yoki URL havola ishlating.'; return; }
       fileInput.value = '';
       document.getElementById('photoUrl').value = '';
       document.getElementById('photoTitle').value = '';
