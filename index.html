@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #eef4f0;
-      --card: rgba(255, 255, 255, 0.96);
+      --card: rgba(255, 255, 255, 0.97);
       --primary: #145332;
       --primary-2: #248a55;
       --accent: #e6f4ec;
@@ -28,7 +28,7 @@
     }
     header {
       position: relative; overflow: hidden; color: #fff;
-      padding: 48px 20px; text-align: center;
+      padding: 46px 20px; text-align: center;
       background: linear-gradient(135deg, #0d3b23, #1a6b42, #2b945e);
     }
     header h1 { font-size: 2rem; margin-bottom: 8px; }
@@ -63,9 +63,8 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .panel h2 {
       font-size: 1.28rem; color: var(--primary);
-      border-left: 4px solid var(--primary-2); padding-left: 10px; margin: 18px 0 12px;
+      border-left: 4px solid var(--primary-2); padding-left: 10px; margin: 0 0 14px;
     }
-    .panel h2:first-child { margin-top: 0; }
 
     .streets { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .street-card {
@@ -88,10 +87,13 @@
       flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 10px;
       border: 1px solid #cbd5e1; font-size: 0.95rem;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
-    th { background: var(--accent); color: var(--primary); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--accent); color: var(--primary); position: sticky; top: 0; }
     tr.sec-row td { background: #145332; color: #fff; font-weight: 700; }
+    td.num { font-weight: 700; color: var(--primary); white-space: nowrap; }
+    td.val { font-weight: 600; white-space: nowrap; }
     footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 16px 40px; }
   </style>
 </head>
@@ -168,72 +170,192 @@
     </section>
 
     <section id="p-balance" class="panel">
-      <h2>Balans (01.01.2026 holatiga)</h2>
+      <h2>Balans (01.01.2026 holatiga) — har bir band alohida</h2>
       <div class="filter-row">
-        <input id="balSearch" type="text" placeholder="Band yoki qiymat bo‘yicha qidirish..." oninput="filterBalance()" />
+        <input id="balSearch" type="text" placeholder="Band raqami, nomi yoki qiymati bo‘yicha qidirish..." oninput="filterBalance()" />
       </div>
-      <table id="balTable">
-        <thead><tr><th style="width:65px">№</th><th>Ko‘rsatkich</th><th style="width:220px">Qiymat</th></tr></thead>
-        <tbody>
-          <tr class="sec-row"><td colspan="3">I. Маҳалла ҳақида умумий маълумот</td></tr>
-          <tr><td>1</td><td>Маҳалла ташкил топган йили</td><td>—</td></tr>
-          <tr><td>2</td><td>Умумий ер майдони (гектар)</td><td>121</td></tr>
-          <tr><td>3</td><td>Ихтисослашуви (драйвери)</td><td>Қишлоқ хўжалик ва чорвачилик</td></tr>
-          <tr><td>4</td><td>Қўшни давлатлар билан чегараси</td><td>Йўқ</td></tr>
-          <tr><td>5</td><td>Кўчалар сони (а+б+с)</td><td>6</td></tr>
-          <tr><td>6</td><td>а) асосий кўчалар сони (1. Осиё)</td><td>1</td></tr>
-          <tr><td>7–8</td><td>б) тор / с) берк кўчалар сони</td><td>—</td></tr>
-          <tr><td>9–12</td><td>Якка тартибдаги уй / Кўп қаватли / Хонадонлар</td><td>512 / 0 / 512 (ko‘p qavatlida 0)</td></tr>
-          <tr><td>13–15</td><td>Оилалар сони (якка / кўп қаватли)</td><td>714 / 714 / —</td></tr>
-          <tr><td>16–18</td><td>Томорқали уй / Умумий майdon / 3 marta hosil</td><td>512 / 48 га / 125</td></tr>
-          <tr><td>19–21</td><td>Дала томорқа / Ижара yer (деҳқон) / Иссиқхона</td><td>— / 225 / —</td></tr>
-          <tr><td>22–24</td><td>2026 ko‘chat rejasi (мевали / манзарали)</td><td>2500 (2000 / 500)</td></tr>
+      <div class="table-wrap">
+        <table id="balTable">
+          <thead>
+            <tr>
+              <th style="width:70px">№</th>
+              <th>Ko‘rsatkich</th>
+              <th style="width:220px">Qiymat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="sec-row"><td colspan="3">I. Маҳалла ҳақида умумий маълумот</td></tr>
+            <tr><td class="num">1</td><td>Маҳалла ташкил топган йили</td><td class="val">—</td></tr>
+            <tr><td class="num">2</td><td>Умумий ер майдони (гектар)</td><td class="val">121</td></tr>
+            <tr><td class="num">3</td><td>Ихтисослашуви (драйвери)</td><td class="val">Қишлоқ хўжалик ва чорвачилик</td></tr>
+            <tr><td class="num">4</td><td>Қўшни давлатлар билан чегараси</td><td class="val">Йўқ</td></tr>
+            <tr><td class="num">5</td><td>Кўчалар сони (а+б+с)</td><td class="val">6</td></tr>
+            <tr><td class="num">6</td><td>а) асосий кўчалар сони (1. Осиё)</td><td class="val">1</td></tr>
+            <tr><td class="num">7</td><td>б) тор кўчалар сони</td><td class="val">—</td></tr>
+            <tr><td class="num">8</td><td>с) берк кўчалар сони</td><td class="val">—</td></tr>
+            <tr><td class="num">9</td><td>Якка тартибдаги уйлар сони</td><td class="val">512</td></tr>
+            <tr><td class="num">10</td><td>Кўп қаватли уйлар сони</td><td class="val">0</td></tr>
+            <tr><td class="num">11</td><td>Хонадонлар сони</td><td class="val">512</td></tr>
+            <tr><td class="num">12</td><td>Шундан, кўп қаватли уйлардаги хонадонлар</td><td class="val">0</td></tr>
+            <tr><td class="num">13</td><td>Оилалар сони</td><td class="val">714</td></tr>
+            <tr><td class="num">14</td><td>Якка тартибдаги хонадонлардаги оилалар</td><td class="val">714</td></tr>
+            <tr><td class="num">15</td><td>Кўп қаватли уйлардаги хонадонлардаги оилалар</td><td class="val">—</td></tr>
+            <tr><td class="num">16</td><td>Томорқаси бор хонадонлар сони</td><td class="val">512</td></tr>
+            <tr><td class="num">17</td><td>Умумий томорқа майдони (га)</td><td class="val">48</td></tr>
+            <tr><td class="num">18</td><td>Томорқадан 3 марта ҳосил оладиган хонадонлар сони</td><td class="val">125</td></tr>
+            <tr><td class="num">19</td><td>Дала томорқаси мавжуд хонадонлар сони</td><td class="val">—</td></tr>
+            <tr><td class="num">20</td><td>Ижара асосида олинган ерлари (деҳқон хўжалик) бор хонадонлар</td><td class="val">225</td></tr>
+            <tr><td class="num">21</td><td>Томорқасида иссиқхона ташкил этган хонадонлар</td><td class="val">—</td></tr>
+            <tr><td class="num">22</td><td>2026 йил кўчат экиш режаси (жами)</td><td class="val">2500</td></tr>
+            <tr><td class="num">23</td><td>Мевали кўчатлар</td><td class="val">2000</td></tr>
+            <tr><td class="num">24</td><td>Манзарали кўчатлар</td><td class="val">500</td></tr>
 
-          <tr class="sec-row"><td colspan="3">II–III. Демографик ва этник таркиб</td></tr>
-          <tr><td>25–27</td><td>Аҳоли сони (эркаклар / аёллар)</td><td>3546 (1892 / 1654)</td></tr>
-          <tr><td>28–31</td><td>0–6 ёш / 0–18 ёш / 14–30 ёш / 60+ кексалар</td><td>283 / 846 / 842 / 619</td></tr>
-          <tr><td>32–42</td><td>Этник таркиб (жами 3546)</td><td>ўзбек 3536, рус 2, қирғиз 3, татар 5</td></tr>
+            <tr class="sec-row"><td colspan="3">II. Демографик кўрсаткичлар</td></tr>
+            <tr><td class="num">25</td><td>Аҳоли сони</td><td class="val">3546</td></tr>
+            <tr><td class="num">26</td><td>Эркаклар</td><td class="val">1892</td></tr>
+            <tr><td class="num">27</td><td>Аёллар</td><td class="val">1654</td></tr>
+            <tr><td class="num">28</td><td>Мактаб ёшигача бўлган болалар (0–6 ёш)</td><td class="val">283</td></tr>
+            <tr><td class="num">29</td><td>Вояга етмаганлар (0–18 ёш)</td><td class="val">846</td></tr>
+            <tr><td class="num">30</td><td>Ёшлар (14–30 ёш)</td><td class="val">842</td></tr>
+            <tr><td class="num">31</td><td>Кексалар (60 ёш ва ундан катталар)</td><td class="val">619</td></tr>
 
-          <tr class="sec-row"><td colspan="3">IV. Ижтимоий ҳолат ва реестрлар</td></tr>
-          <tr><td>43–44</td><td>Пенсионерлар (шундан аёллар)</td><td>532 (318)</td></tr>
-          <tr><td>45–49</td><td>Боқувчисини йўқотган / Ёлғиз кекса / Васийлик / Патронат / Болалар уйи</td><td>21 / — / 2 / — / —</td></tr>
-          <tr><td>50–53</td><td>Ногиронлиги бор (1- / 2- / 3-гуруҳ)</td><td>74 (14 / 54 / 6)</td></tr>
-          <tr><td>54–55</td><td>“Аёллар дафтари” / “Ёшлар дафтари”</td><td>— / 8</td></tr>
-          <tr><td>56–59</td><td>Уникал оила (аъзо) / Реестрдаги оила (аъзо)</td><td>18 (93) / 101 (469)</td></tr>
-          <tr><td>60–63</td><td>Ягона реестр (аъзо) / Камбағал оилалар (аъзо)</td><td>59 (181) / 42 (288)</td></tr>
-          <tr><td>64–66</td><td>Уруш / Фронт орти / Байналминал ва Чернобиль</td><td>— / — / 6</td></tr>
+            <tr class="sec-row"><td colspan="3">III. Аҳолининг этник таркиби (жами 3546)</td></tr>
+            <tr><td class="num">32</td><td>Ўзбек</td><td class="val">3536</td></tr>
+            <tr><td class="num">33</td><td>Қорақалпоқ</td><td class="val">—</td></tr>
+            <tr><td class="num">34</td><td>Рус</td><td class="val">2</td></tr>
+            <tr><td class="num">35</td><td>Қирғиз</td><td class="val">3</td></tr>
+            <tr><td class="num">36</td><td>Қозоқ</td><td class="val">—</td></tr>
+            <tr><td class="num">37</td><td>Туркман</td><td class="val">—</td></tr>
+            <tr><td class="num">38</td><td>Тожик</td><td class="val">—</td></tr>
+            <tr><td class="num">39</td><td>Татар</td><td class="val">5</td></tr>
+            <tr><td class="num">40</td><td>Уйғур</td><td class="val">—</td></tr>
+            <tr><td class="num">41</td><td>Корейс</td><td class="val">—</td></tr>
+            <tr><td class="num">42</td><td>Бошқалар</td><td class="val">—</td></tr>
 
-          <tr class="sec-row"><td colspan="3">V. Аҳоли бандлиги</td></tr>
-          <tr><td>67–70</td><td>Ишсизлар (ёшлар / хотин-қизлар / нафақа)</td><td>23 (5 / 18 / —)</td></tr>
-          <tr><td>71–73</td><td>Меҳнат мигрантлари (ёшлар / хотин-қизлар)</td><td>57 (27 / 14)</td></tr>
-          <tr><td>74–76</td><td>Миграциядан қайтганлар (ёшлар / хотин-қизлар)</td><td>12 (2 / 5)</td></tr>
+            <tr class="sec-row"><td colspan="3">IV. Аҳолининг ижтимоий ҳолати</td></tr>
+            <tr><td class="num">43</td><td>Пенсионерлар</td><td class="val">532</td></tr>
+            <tr><td class="num">44</td><td>Шундан, аёл пенсионерлар</td><td class="val">318</td></tr>
+            <tr><td class="num">45</td><td>Боқувчисини йўқотган оилалар</td><td class="val">21</td></tr>
+            <tr><td class="num">46</td><td>Ўзгалар парваришига муҳтож ёлғиз яшовчи / кексалар</td><td class="val">—</td></tr>
+            <tr><td class="num">47</td><td>Васийлик ва ҳомийликка олинган болалар</td><td class="val">2</td></tr>
+            <tr><td class="num">48</td><td>Оилага тарбия (патронат)га олинган болалар</td><td class="val">—</td></tr>
+            <tr><td class="num">49</td><td>Оилавий болалар уйига берилган болалар</td><td class="val">—</td></tr>
+            <tr><td class="num">50</td><td>Ногиронлиги бор фуқаролар (1, 2, 3-гуруҳ)</td><td class="val">74</td></tr>
+            <tr><td class="num">51</td><td>1-гуруҳ ногиронлиги борлар</td><td class="val">14</td></tr>
+            <tr><td class="num">52</td><td>2-гуруҳ ногиронлиги борлар</td><td class="val">54</td></tr>
+            <tr><td class="num">53</td><td>3-гуруҳ ногиронлиги борлар</td><td class="val">6</td></tr>
+            <tr><td class="num">54</td><td>“Аёллар дафтари”га киритилган хотин-қизлар</td><td class="val">—</td></tr>
+            <tr><td class="num">55</td><td>“Ёшлар дафтари”га киритилган ёшлар</td><td class="val">8</td></tr>
+            <tr><td class="num">56</td><td>Эҳтиёжманд “Уникал” оилалар сони</td><td class="val">18</td></tr>
+            <tr><td class="num">57</td><td>“Уникал” оилалардаги оила аъзолари сони</td><td class="val">93</td></tr>
+            <tr><td class="num">58</td><td>Жами реестрлардаги оилалар сони (а+б)</td><td class="val">101</td></tr>
+            <tr><td class="num">59</td><td>Реестрлардаги оила аъзолари сони</td><td class="val">469</td></tr>
+            <tr><td class="num">60</td><td>а) “Ижтимоий ҳимоя ягона реестри”даги оилалар</td><td class="val">59</td></tr>
+            <tr><td class="num">61</td><td>а1) Ягона реестрдаги оила аъзолари</td><td class="val">181</td></tr>
+            <tr><td class="num">62</td><td>б) “Камбағал оилалар реестри”даги оилалар</td><td class="val">42</td></tr>
+            <tr><td class="num">63</td><td>в1) Камбағал оилалар реестридаги оила аъзолари</td><td class="val">288</td></tr>
+            <tr><td class="num">64</td><td>Иккинчи жаҳон уруши қатнашчилари</td><td class="val">—</td></tr>
+            <tr><td class="num">65</td><td>Фронт ортида қатнашган фуқаролар</td><td class="val">—</td></tr>
+            <tr><td class="num">66</td><td>Байналминал жангчилар ва Чернобиль АЭС қатнашчилари</td><td class="val">6</td></tr>
 
-          <tr class="sec-row"><td colspan="3">VI. Ижтимоий-маънавий муҳит</td></tr>
-          <tr><td>77–82</td><td>Ажрим / Низоли (ажрим ёқасида / жанжал) / Ноқобил</td><td>— / 9 (7 / 2) / —</td></tr>
-          <tr><td>83–89</td><td>Жиноят / Профилактик / Пробация / ЖИЭМ (ўтаётган / қайтган) / Психотроп / Спиртли</td><td>4 / 79 / 9 / 3 / 5 / — / 2</td></tr>
+            <tr class="sec-row"><td colspan="3">V. Аҳоли бандлиги</td></tr>
+            <tr><td class="num">67</td><td>Ишсизлар</td><td class="val">23</td></tr>
+            <tr><td class="num">68</td><td>Ишсиз ёшлар</td><td class="val">5</td></tr>
+            <tr><td class="num">69</td><td>Ишсиз хотин-қизлар</td><td class="val">18</td></tr>
+            <tr><td class="num">70</td><td>Расман “ишсиз” (нафақа олаётганлар)</td><td class="val">—</td></tr>
+            <tr><td class="num">71</td><td>Меҳнат мигрантлари сони</td><td class="val">57</td></tr>
+            <tr><td class="num">72</td><td>Меҳнат миграциясига кетган ёшлар</td><td class="val">27</td></tr>
+            <tr><td class="num">73</td><td>Меҳнат миграциясига кетган хотин-қизлар</td><td class="val">14</td></tr>
+            <tr><td class="num">74</td><td>Меҳнат миграциясидан қайтганлар</td><td class="val">12</td></tr>
+            <tr><td class="num">75</td><td>Миграциядан қайтган ёшлар</td><td class="val">2</td></tr>
+            <tr><td class="num">76</td><td>Миграциядан қайтган хотин-қизлар</td><td class="val">5</td></tr>
 
-          <tr class="sec-row"><td colspan="3">VII–IX. Таълим, тиббиёт ва объектлар</td></tr>
-          <tr><td>90–94</td><td>Боғча (давлат / нодавлат) / Мактаб (давлат / нодавлат)</td><td>2 (1 / 1) / 1 (1 / —)</td></tr>
-          <tr><td>95–97</td><td>Мактаб ўқувчилари (битирувчи / оғир)</td><td>532 (47 / —)</td></tr>
-          <tr><td>101–102</td><td>Ўрта махсус ўқувчилари (битирувчи)</td><td>16 (2)</td></tr>
-          <tr><td>107–108</td><td>ОТМ талабалари (битирувчи)</td><td>83 (12)</td></tr>
-          <tr><td>109–112</td><td>Тиббиёт / ОП, ҚВП / Шифохона / Хусусий</td><td>1 / 1 / — / —</td></tr>
-          <tr><td>115–118</td><td>Футбол / Воркаут / Кутубхона (МФЙда)</td><td>1 / 1 / 1 (1)</td></tr>
-          <tr><td>119–129</td><td>Тадбиркорлик (дўкон / овқат / дорихона / сартарош / фермер / деҳқон)</td><td>13 (10 / 1 / 1 / 2 / 7 / 53)</td></tr>
-          <tr><td>130–138</td><td>Бозор / Спорт / Болалар / Масжид / Зиёратгоҳ / Қабристон</td><td>— / — / — / — / — / 1</td></tr>
+            <tr class="sec-row"><td colspan="3">VI. Ижтимоий-маънавий муҳит</td></tr>
+            <tr><td class="num">77</td><td>Ажримлар сони (2025/2026)</td><td class="val">—</td></tr>
+            <tr><td class="num">78</td><td>Ажрим бўлган оилалардаги фарзандлар</td><td class="val">—</td></tr>
+            <tr><td class="num">79</td><td>Низоли оилалар сони</td><td class="val">9</td></tr>
+            <tr><td class="num">80</td><td>Ажрим ёқасида бўлган оилалар</td><td class="val">7</td></tr>
+            <tr><td class="num">81</td><td>Мунтазам жанжал бўладиган оилалар</td><td class="val">2</td></tr>
+            <tr><td class="num">82</td><td>Ноқобил оилалар</td><td class="val">—</td></tr>
+            <tr><td class="num">83</td><td>Содир этилган жиноятлар (2025/2026)</td><td class="val">4</td></tr>
+            <tr><td class="num">84</td><td>Профилактик ҳисобда турган шахслар</td><td class="val">79</td></tr>
+            <tr><td class="num">85</td><td>Пробация ҳисобида турган шахслар</td><td class="val">9</td></tr>
+            <tr><td class="num">86</td><td>ЖИЭМда жазо ўтаётганлар</td><td class="val">3</td></tr>
+            <tr><td class="num">87</td><td>ЖИЭМда жазо муддатини ўтаб қайтганлар</td><td class="val">5</td></tr>
+            <tr><td class="num">88</td><td>Психотроп моддаларга ружу қўйган шахслар</td><td class="val">—</td></tr>
+            <tr><td class="num">89</td><td>Спиртли ичимликка ружу қўйган шахслар</td><td class="val">2</td></tr>
 
-          <tr class="sec-row"><td colspan="3">X–XIV. Инфратузилма ва бино</td></tr>
-          <tr><td>139–148</td><td>Ички йўл (асфальт) / Саломатлик йўлаги / Кўприк</td><td>6 км (6 км) / — / —</td></tr>
-          <tr><td>149–153</td><td>Трансформатор / Устун (яроқсиз / ёғоч)</td><td>15 / 350 (50 / 45)</td></tr>
-          <tr><td>154–158</td><td>Сув иншооти / Марказлашган / Таъмирталаб тармоқ</td><td>2 / 451 / 2 км</td></tr>
-          <tr><td>159–163</td><td>Газга уланган / Газсиз / Газ баллон / Кўмир (тонна)</td><td>— / 512 / 27 / 512 (350)</td></tr>
-          <tr><td>164–171</td><td>Бино баланси / Ҳолати / Майдон / Хона / Қуёш панели</td><td>ўз балансида / таъмирталаб / 900 кв.м (200) / 4 / —</td></tr>
+            <tr class="sec-row"><td colspan="3">VII. Таълим муассасалари</td></tr>
+            <tr><td class="num">90</td><td>Мактабгача таълим муассасалари (боғча)</td><td class="val">2</td></tr>
+            <tr><td class="num">91a</td><td>Давлат боғчалари</td><td class="val">1</td></tr>
+            <tr><td class="num">91b</td><td>Нодавлат боғчалари</td><td class="val">1</td></tr>
+            <tr><td class="num">92</td><td>Умумтаълим мактаблари</td><td class="val">1</td></tr>
+            <tr><td class="num">93</td><td>Давлат мактаблари</td><td class="val">1</td></tr>
+            <tr><td class="num">94</td><td>Нодавлат мактаблари</td><td class="val">—</td></tr>
+            <tr><td class="num">95</td><td>Маҳаллада яшовчи мактаб ўқувчилари</td><td class="val">532</td></tr>
+            <tr><td class="num">96</td><td>Битирувчи синф ўқувчилари</td><td class="val">47</td></tr>
+            <tr><td class="num">97</td><td>Тарбияси “оғир”, дарсларга қатнашмайдиган ўқувчилар</td><td class="val">—</td></tr>
+            <tr><td class="num">101</td><td>Ўрта махсус, касб-ҳунар ўқувчилари</td><td class="val">16</td></tr>
+            <tr><td class="num">102</td><td>Ўрта махсус, касб-ҳунар битирувчилари</td><td class="val">2</td></tr>
+            <tr><td class="num">107</td><td>ОТМ талабалари</td><td class="val">83</td></tr>
+            <tr><td class="num">108</td><td>ОТМ битирувчилари</td><td class="val">12</td></tr>
 
-          <tr class="sec-row"><td colspan="3">XV. Кенгаш, комиссиялар ва жамоатчилик тузилмалари</td></tr>
-          <tr><td>172–176</td><td>Кенгаш / Оила / Хотин-қизлар / Ижтимоий / Экология</td><td>15 / 11 / 11 / 9 / 6</td></tr>
-          <tr><td>177–181</td><td>Назорат / Кексалар / Ота-оналар / Оқила аёллар / Маслаҳат кенгаши</td><td>5 / 3 / 7 / 9 / 9</td></tr>
-        </tbody>
-      </table>
+            <tr class="sec-row"><td colspan="3">VIII. Тиббиёт муассасалари</td></tr>
+            <tr><td class="num">109</td><td>Тиббиёт муассасалари сони</td><td class="val">1</td></tr>
+            <tr><td class="num">110</td><td>ОП, ҚВП</td><td class="val">1</td></tr>
+            <tr><td class="num">111</td><td>Шифохоналар</td><td class="val">—</td></tr>
+            <tr><td class="num">112</td><td>Хусусий тиббиёт муассасалари</td><td class="val">—</td></tr>
+
+            <tr class="sec-row"><td colspan="3">IX. Ҳудуддаги объектлар</td></tr>
+            <tr><td class="num">115</td><td>Футбол майдони</td><td class="val">1</td></tr>
+            <tr><td class="num">116</td><td>Воркаут майдони</td><td class="val">1</td></tr>
+            <tr><td class="num">117</td><td>Жами кутубхона</td><td class="val">1</td></tr>
+            <tr><td class="num">118</td><td>Маҳалла биносидаги кутубхона</td><td class="val">1</td></tr>
+            <tr><td class="num">119</td><td>Тадбиркорлик субъектлари сони</td><td class="val">13</td></tr>
+            <tr><td class="num">120</td><td>Савдо дўконлари</td><td class="val">10</td></tr>
+            <tr><td class="num">122</td><td>Умумий овқатланиш шахобчалари</td><td class="val">1</td></tr>
+            <tr><td class="num">123</td><td>Дорихона</td><td class="val">1</td></tr>
+            <tr><td class="num">125</td><td>Сартарошхона</td><td class="val">2</td></tr>
+            <tr><td class="num">128</td><td>Фермер хўжалиги</td><td class="val">7</td></tr>
+            <tr><td class="num">129</td><td>Деҳқон хўжалиги</td><td class="val">53</td></tr>
+            <tr><td class="num">138</td><td>Қабристон</td><td class="val">1</td></tr>
+
+            <tr class="sec-row"><td colspan="3">X–XIV. Инфратузилма ва бино</td></tr>
+            <tr><td class="num">139</td><td>Жами ички йўллар (км)</td><td class="val">6</td></tr>
+            <tr><td class="num">140</td><td>Асфальт қопламали йўллар (км)</td><td class="val">6</td></tr>
+            <tr><td class="num">149</td><td>Трансформаторлар</td><td class="val">15</td></tr>
+            <tr><td class="num">151</td><td>Электр тармоғи устунлари</td><td class="val">350</td></tr>
+            <tr><td class="num">152</td><td>Яроқсиз симёғочлар</td><td class="val">50</td></tr>
+            <tr><td class="num">153</td><td>Ёғоч устунлар</td><td class="val">45</td></tr>
+            <tr><td class="num">154</td><td>Сув иншооти сони</td><td class="val">2</td></tr>
+            <tr><td class="num">155</td><td>Марказлашган ичимлик суви билан таъминланган хонадонлар</td><td class="val">451</td></tr>
+            <tr><td class="num">156</td><td>Таъмирталаб ичимлик суви тармоғи (км)</td><td class="val">2</td></tr>
+            <tr><td class="num">159</td><td>Табиий газ тармоғига уланган хонадонлар</td><td class="val">—</td></tr>
+            <tr><td class="num">160</td><td>Табиий газ мавжуд бўлмаган хонадонлар</td><td class="val">512</td></tr>
+            <tr><td class="num">161</td><td>Газ баллонга эҳтиёжи мавжуд хонадонлар</td><td class="val">27</td></tr>
+            <tr><td class="num">162</td><td>Кўмирдан фойдаланадиган хонадонлар</td><td class="val">512</td></tr>
+            <tr><td class="num">163</td><td>Кўмир маҳсулотига йиллик эҳтиёж (тонна)</td><td class="val">350</td></tr>
+            <tr><td class="num">164</td><td>Бино балансида сақловчи</td><td class="val">ўз балансида</td></tr>
+            <tr><td class="num">165</td><td>Маҳалла биносининг умумий ҳолати</td><td class="val">таъмирталаб</td></tr>
+            <tr><td class="num">166</td><td>Бино умумий майдони (кв.м.)</td><td class="val">900</td></tr>
+            <tr><td class="num">167</td><td>Қурилишости ер майдони (кв.м.)</td><td class="val">200</td></tr>
+            <tr><td class="num">168</td><td>Хизмат хоналари сони</td><td class="val">4</td></tr>
+            <tr><td class="num">171</td><td>Қуёш панели ўрнатилганлиги</td><td class="val">—</td></tr>
+
+            <tr class="sec-row"><td colspan="3">XV. Кенгаш, комиссиялар ва жамоатчилик тузилмалари</td></tr>
+            <tr><td class="num">172</td><td>Фуқаролар йиғини Кенгаши аъзолари</td><td class="val">15</td></tr>
+            <tr><td class="num">173</td><td>Оилавий қадриятларни мустаҳкамлаш комиссияси</td><td class="val">11</td></tr>
+            <tr><td class="num">174</td><td>Хотин-қизлар билан ишлаш комиссияси</td><td class="val">11</td></tr>
+            <tr><td class="num">175</td><td>Ижтимоий қўллаб-қувватлаш ва жамоатчилик назорати</td><td class="val">9</td></tr>
+            <tr><td class="num">176</td><td>Экология, ободонлаштириш ва кўкаламзорлаштириш</td><td class="val">6</td></tr>
+            <tr><td class="num">177</td><td>Маҳалла назорати гуруҳи</td><td class="val">5</td></tr>
+            <tr><td class="num">178</td><td>“Кексалар маслаҳати” гуруҳи</td><td class="val">3</td></tr>
+            <tr><td class="num">179</td><td>“Ота-оналар университети”</td><td class="val">7</td></tr>
+            <tr><td class="num">180</td><td>“Оқила аёллар” ҳаракати</td><td class="val">9</td></tr>
+            <tr><td class="num">181</td><td>“Аёллар маслаҳат кенгаши”</td><td class="val">9</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
