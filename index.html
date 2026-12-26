@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>Mehnatobod MFY — To‘liq ma'lumot portali (01.01.2026)</title>
   <style>
     :root {
@@ -28,40 +29,6 @@
       min-height: 100vh;
     }
 
-    /* Login Overlay */
-    #loginScreen {
-      position: fixed; inset: 0; z-index: 9999;
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-      background: linear-gradient(135deg, #0d3b23, #1a6b42, #2b945e);
-    }
-    .login-box {
-      background: #fff; border-radius: 20px; padding: 32px 26px;
-      width: 100%; max-width: 390px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
-      text-align: center;
-    }
-    .login-box h1 { color: var(--primary); font-size: 1.45rem; margin-bottom: 6px; }
-    .login-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
-    .form-group { text-align: left; margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    .form-group input, .form-group select {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.95rem;
-    }
-    .btn {
-      border: none; border-radius: 10px; padding: 10px 16px;
-      font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s ease;
-    }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-primary:hover { background: var(--primary-2); }
-    .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; }
-    .btn-danger { background: #fee2e2; color: var(--danger); }
-    .btn-danger:hover { background: #fecaca; }
-    .btn-outline { background: var(--accent); color: var(--primary); border: 1px solid var(--border); }
-    #loginErr { color: var(--danger); font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
-
-    /* Main App */
-    #app { display: none; }
     header {
       position: relative; overflow: hidden; color: #fff;
       padding: 40px 20px 32px; text-align: center;
@@ -132,25 +99,67 @@
     td.num { font-weight: 700; color: var(--primary); white-space: nowrap; }
     td.val { font-weight: 600; white-space: nowrap; }
 
-    /* Admin Grid */
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 16px;
+      font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-2); }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-outline { background: var(--accent); color: var(--primary); border: 1px solid var(--border); }
+
     .admin-section {
       border: 1px solid var(--border); border-radius: 14px; padding: 16px;
       margin-bottom: 18px; background: #f8faf9;
     }
     .admin-section h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.05rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .form-group { text-align: left; margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.95rem;
+    }
     .msg-ok { color: var(--primary-2); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+
+    /* Login Modal (faqat Admin kirish tugmasi bosilganda) */
+    #loginModal {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      align-items: center; justify-content: center; padding: 16px;
+      background: rgba(13, 59, 35, 0.72);
+    }
+    .login-box {
+      background: #fff; border-radius: 20px; padding: 28px 24px;
+      width: 100%; max-width: 380px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      text-align: center; position: relative;
+    }
+    .login-box h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 6px; }
+    .login-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .close-btn {
+      position: absolute; top: 12px; right: 14px; border: none; background: transparent;
+      font-size: 1.25rem; cursor: pointer; color: var(--muted);
+    }
+    #loginErr { color: var(--danger); font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
+
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: inline-block; }
+    body.is-admin .admin-only-cell { display: table-cell; }
+    .admin-only-cell { display: none; }
 
     footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 16px 40px; }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
-  <div id="loginScreen">
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="loginModal">
     <form class="login-box" onsubmit="doLogin(event)">
-      <h1>Mehnatobod MFY</h1>
-      <p>Ma’lumotlar portaliga kirish uchun login va parolni kiriting</p>
+      <button type="button" class="close-btn" onclick="closeLogin()">✕</button>
+      <h3>Admin kirish</h3>
+      <p>Ma’lumotlarni o‘zgartirish uchun login va parolni kiriting</p>
       <div class="form-group">
         <label>Login</label>
         <input type="text" id="loginUser" placeholder="Login" required autocomplete="username" />
@@ -164,132 +173,123 @@
     </form>
   </div>
 
-  <!-- MAIN PORTAL -->
-  <div id="app">
-    <header>
-      <h1>Mehnatobod MFY (Toshloq tumani)</h1>
-      <p>Farg‘ona viloyati — “Маҳалла еттилиги” va 01.01.2026 holatiga balans ma’lumotlari.</p>
-      <div class="switch-bar">
-        <button class="tab-btn active" onclick="openPanel('p-streets', this)">Ko‘chalar</button>
-        <button class="tab-btn" onclick="openPanel('p-team', this)">MFY yettiligi</button>
-        <button class="tab-btn" onclick="openPanel('p-balance', this)">Balans (I–XV bo‘limlar)</button>
-        <button class="tab-btn" onclick="openPanel('p-admin', this)">⚙ Admin panel</button>
-        <button class="tab-btn logout" onclick="logout()">Chiqish</button>
+  <header>
+    <h1>Mehnatobod MFY (Toshloq tumani)</h1>
+    <p>Farg‘ona viloyati — “Маҳалла еттилиги” va 01.01.2026 holatiga balans ma’lumotlari.</p>
+    <div class="switch-bar">
+      <button class="tab-btn active" onclick="openPanel('p-streets', this)">Ko‘chalar</button>
+      <button class="tab-btn" onclick="openPanel('p-team', this)">MFY yettiligi</button>
+      <button class="tab-btn" onclick="openPanel('p-balance', this)">Balans (I–XV bo‘limlar)</button>
+      <button class="tab-btn" id="btnAdminOpen" onclick="onAdminBtnClick()">⚙ Admin kirish</button>
+      <button class="tab-btn logout admin-only" onclick="logout()">Admin chiqish</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="stats" id="statsBar"></div>
+
+    <!-- KO'CHALAR -->
+    <section id="p-streets" class="panel active">
+      <h2>Biriktirilgan ko‘chalar va xonadonlar</h2>
+      <div class="streets" id="streetsList"></div>
+    </section>
+
+    <!-- MFY YETTILIGI -->
+    <section id="p-team" class="panel">
+      <h2>“Маҳалла еттилиги” аъзолари</h2>
+      <div id="teamList"></div>
+    </section>
+
+    <!-- BALANS -->
+    <section id="p-balance" class="panel">
+      <h2>Balans (01.01.2026 holatiga) — har bir band alohida</h2>
+      <div class="filter-row">
+        <input id="balSearch" type="text" placeholder="Band raqami, nomi yoki qiymati bo‘yicha qidirish..." oninput="filterBalance()" />
       </div>
-    </header>
+      <div class="table-wrap">
+        <table id="balTable">
+          <thead>
+            <tr>
+              <th style="width:70px">№</th>
+              <th>Ko‘rsatkich</th>
+              <th style="width:200px">Qiymat</th>
+              <th class="admin-only-cell" style="width:80px">Amal</th>
+            </tr>
+          </thead>
+          <tbody id="balBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-    <main class="container">
-      <div class="stats" id="statsBar"></div>
+    <!-- ADMIN PANEL (faqat login qilinganda ko'rinadi) -->
+    <section id="p-admin" class="panel">
+      <h2>Admin panel — ma’lumotlarni boshqarish</h2>
 
-      <!-- KO'CHALAR -->
-      <section id="p-streets" class="panel active">
-        <h2>Biriktirilgan ko‘chalar va xonadonlar</h2>
-        <div class="streets" id="streetsList"></div>
-      </section>
-
-      <!-- MFY YETTILIGI -->
-      <section id="p-team" class="panel">
-        <h2>“Маҳалла еттилиги” аъзолари</h2>
-        <div id="teamList"></div>
-      </section>
-
-      <!-- BALANS -->
-      <section id="p-balance" class="panel">
-        <h2>Balans (01.01.2026 holatiga) — har bir band alohida</h2>
-        <div class="filter-row">
-          <input id="balSearch" type="text" placeholder="Band raqami, nomi yoki qiymati bo‘yicha qidirish..." oninput="filterBalance()" />
+      <div class="admin-section">
+        <h3>1. Asosiy raqamlarni yangilash</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Aholi soni</label><input id="stPop" /></div>
+          <div class="form-group"><label>Erkaklar</label><input id="stMale" /></div>
+          <div class="form-group"><label>Ayollar</label><input id="stFemale" /></div>
+          <div class="form-group"><label>Oilalar soni</label><input id="stFamilies" /></div>
+          <div class="form-group"><label>Xonadonlar / tomorqa</label><input id="stHomes" /></div>
+          <div class="form-group"><label>Umumiy yer (ga)</label><input id="stLand" /></div>
+          <div class="form-group"><label>Tomorqa yer (ga)</label><input id="stGarden" /></div>
+          <div class="form-group"><label>Reyestrdagi oilalar</label><input id="stRegistry" /></div>
         </div>
-        <div class="table-wrap">
-          <table id="balTable">
-            <thead>
-              <tr>
-                <th style="width:70px">№</th>
-                <th>Ko‘rsatkich</th>
-                <th style="width:200px">Qiymat</th>
-                <th style="width:80px">Amal</th>
-              </tr>
-            </thead>
-            <tbody id="balBody"></tbody>
-          </table>
+        <button class="btn btn-outline" onclick="saveStats()">Saqlash</button>
+        <div id="statsMsg" class="msg-ok"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>2. Yangi ko‘cha qo‘shish</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Ko‘cha nomi</label><input id="newStName" placeholder="Masalan: “Янги ҳаёт” кўчаси" /></div>
+          <div class="form-group"><label>Xonadonlar soni</label><input id="newStCount" type="number" placeholder="Masalan: 55" /></div>
+          <div class="form-group"><label>Mas’ul</label><input id="newStOwner" placeholder="Masalan: Rais" /></div>
         </div>
-      </section>
+        <button class="btn btn-outline" onclick="addStreet()">Ko‘cha qo‘shish</button>
+      </div>
 
-      <!-- ADMIN PANEL -->
-      <section id="p-admin" class="panel">
-        <h2>Admin panel — ma’lumotlarni boshqarish</h2>
-
-        <!-- Asosiy ko'rsatkichlar -->
-        <div class="admin-section">
-          <h3>1. Asosiy raqamlarni yangilash</h3>
-          <div class="grid-2">
-            <div class="form-group"><label>Aholi soni</label><input id="stPop" /></div>
-            <div class="form-group"><label>Erkaklar</label><input id="stMale" /></div>
-            <div class="form-group"><label>Ayollar</label><input id="stFemale" /></div>
-            <div class="form-group"><label>Oilalar soni</label><input id="stFamilies" /></div>
-            <div class="form-group"><label>Xonadonlar / tomorqa</label><input id="stHomes" /></div>
-            <div class="form-group"><label>Umumiy yer (ga)</label><input id="stLand" /></div>
-            <div class="form-group"><label>Tomorqa yer (ga)</label><input id="stGarden" /></div>
-            <div class="form-group"><label>Reyestrdagi oilalar</label><input id="stRegistry" /></div>
-          </div>
-          <button class="btn btn-outline" onclick="saveStats()">Saqlash</button>
-          <div id="statsMsg" class="msg-ok"></div>
+      <div class="admin-section">
+        <h3>3. MFY yettiligiga yangi xodim qo‘shish</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Lavozimi va F.I.Sh.</label><input id="newMemTitle" placeholder="Lavozim — F.I.Sh." /></div>
+          <div class="form-group"><label>Telefon raqami</label><input id="newMemPhone" placeholder="+99890-000-00-00" /></div>
+          <div class="form-group"><label>Qo‘shimcha ma’lumot</label><input id="newMemMeta" placeholder="Tug‘ilgan yil, manzil, ko‘cha..." /></div>
         </div>
+        <button class="btn btn-outline" onclick="addMember()">Xodim qo‘shish</button>
+      </div>
 
-        <!-- Yangi ko'cha qo'shish -->
-        <div class="admin-section">
-          <h3>2. Yangi ko‘cha qo‘shish</h3>
-          <div class="grid-2">
-            <div class="form-group"><label>Ko‘cha nomi</label><input id="newStName" placeholder="Masalan: “Янги ҳаёт” кўчаси" /></div>
-            <div class="form-group"><label>Xonadonlar soni</label><input id="newStCount" type="number" placeholder="Masalan: 55" /></div>
-            <div class="form-group"><label>Mas’ul</label><input id="newStOwner" placeholder="Masalan: Rais" /></div>
-          </div>
-          <button class="btn btn-outline" onclick="addStreet()">Ko‘cha qo‘shish</button>
+      <div class="admin-section">
+        <h3>4. Balansga yangi band qo‘shish</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Band №</label><input id="newBalNum" placeholder="182" /></div>
+          <div class="form-group"><label>Ko‘rsatkich nomi</label><input id="newBalName" placeholder="Yangi ko‘rsatkich" /></div>
+          <div class="form-group"><label>Qiymati</label><input id="newBalVal" placeholder="10" /></div>
         </div>
+        <button class="btn btn-outline" onclick="addBalanceRow()">Band qo‘shish</button>
+      </div>
 
-        <!-- Yangi xodim qo'shish -->
-        <div class="admin-section">
-          <h3>3. MFY yettiligiga yangi xodim qo‘shish</h3>
-          <div class="grid-2">
-            <div class="form-group"><label>Lavozimi va F.I.Sh.</label><input id="newMemTitle" placeholder="Lavozim — F.I.Sh." /></div>
-            <div class="form-group"><label>Telefon raqami</label><input id="newMemPhone" placeholder="+99890-000-00-00" /></div>
-            <div class="form-group"><label>Qo‘shimcha ma’lumot</label><input id="newMemMeta" placeholder="Tug‘ilgan yil, manzil, ko‘cha..." /></div>
-          </div>
-          <button class="btn btn-outline" onclick="addMember()">Xodim qo‘shish</button>
+      <div class="admin-section">
+        <h3>5. Login va parolni o‘zgartirish</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Yangi login</label><input id="cfgUser" /></div>
+          <div class="form-group"><label>Yangi parol</label><input id="cfgPass" type="text" /></div>
         </div>
+        <button class="btn btn-outline" onclick="saveCreds()">Login/parolni saqlash</button>
+        <button class="btn btn-danger btn-sm" style="margin-left:8px" onclick="resetAll()">Boshlang‘ich holatga qaytarish</button>
+        <div id="credMsg" class="msg-ok"></div>
+      </div>
+    </section>
+  </main>
 
-        <!-- Balansga yangi band qo'shish -->
-        <div class="admin-section">
-          <h3>4. Balansga yangi band qo‘shish</h3>
-          <div class="grid-2">
-            <div class="form-group"><label>Band №</label><input id="newBalNum" placeholder="182" /></div>
-            <div class="form-group"><label>Ko‘rsatkich nomi</label><input id="newBalName" placeholder="Yangi ko‘rsatkich" /></div>
-            <div class="form-group"><label>Qiymati</label><input id="newBalVal" placeholder="10" /></div>
-          </div>
-          <button class="btn btn-outline" onclick="addBalanceRow()">Band qo‘shish</button>
-        </div>
-
-        <!-- Login va parolni o'zgartirish -->
-        <div class="admin-section">
-          <h3>5. Login va parolni o‘zgartirish</h3>
-          <div class="grid-2">
-            <div class="form-group"><label>Yangi login</label><input id="cfgUser" /></div>
-            <div class="form-group"><label>Yangi parol</label><input id="cfgPass" type="text" /></div>
-          </div>
-          <button class="btn btn-outline" onclick="saveCreds()">Login/parolni saqlash</button>
-          <button class="btn btn-danger btn-sm" style="margin-left:8px" onclick="resetAll()">Boshlang‘ich holatga qaytarish</button>
-          <div id="credMsg" class="msg-ok"></div>
-        </div>
-      </section>
-    </main>
-
-    <footer>© 2026 Mehnatobod MFY (Toshloq tumani) — Ombor daftari asosida</footer>
-  </div>
+  <footer>© 2026 Mehnatobod MFY (Toshloq tumani) — Ombor daftari asosida</footer>
 
   <script>
-    const STORE_KEY = 'mehnatobod_mfy_data_v2';
-    const CRED_KEY  = 'mehnatobod_mfy_cred_v2';
-    const AUTH_KEY  = 'mehnatobod_mfy_auth_v2';
-
+    const STORE_KEY = 'mehnatobod_mfy_data_v3';
+    const CRED_KEY  = 'mehnatobod_mfy_cred_v3';
+    const AUTH_KEY  = 'mehnatobod_mfy_auth_v3';
     const DEFAULT_CRED = { user: 'admin', pass: 'mehnatobod2026' };
 
     const DEFAULT_DATA = {
@@ -372,16 +372,33 @@
       ]
     };
 
+    function isAdmin() {
+      return sessionStorage.getItem(AUTH_KEY) === '1';
+    }
     function getCreds() {
-      return JSON.parse(localStorage.getItem(CRED_KEY)) || DEFAULT_CRED;
+      try { return JSON.parse(localStorage.getItem(CRED_KEY)) || DEFAULT_CRED; }
+      catch { return DEFAULT_CRED; }
     }
     function getData() {
-      return JSON.parse(localStorage.getItem(STORE_KEY)) || structuredClone(DEFAULT_DATA);
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+      catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
     }
     function saveData(d) {
       localStorage.setItem(STORE_KEY, JSON.stringify(d));
     }
 
+    function onAdminBtnClick() {
+      if (isAdmin()) {
+        const adminBtn = document.querySelectorAll('.tab-btn')[3];
+        openPanel('p-admin', adminBtn);
+      } else {
+        document.getElementById('loginErr').textContent = '';
+        document.getElementById('loginModal').style.display = 'flex';
+      }
+    }
+    function closeLogin() {
+      document.getElementById('loginModal').style.display = 'none';
+    }
     function doLogin(e) {
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim();
@@ -389,33 +406,44 @@
       const c = getCreds();
       if (u === c.user && p === c.pass) {
         sessionStorage.setItem(AUTH_KEY, '1');
-        showApp();
+        closeLogin();
+        applyRoleUI();
+        openPanel('p-admin', document.getElementById('btnAdminOpen'));
       } else {
         document.getElementById('loginErr').textContent = 'Login yoki parol noto‘g‘ri!';
       }
     }
     function logout() {
       sessionStorage.removeItem(AUTH_KEY);
-      document.getElementById('app').style.display = 'none';
-      document.getElementById('loginScreen').style.display = 'flex';
-      document.getElementById('loginPass').value = '';
+      applyRoleUI();
+      openPanel('p-streets', document.querySelector('.tab-btn'));
     }
-    function showApp() {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('app').style.display = 'block';
+    function applyRoleUI() {
+      const admin = isAdmin();
+      document.body.classList.toggle('is-admin', admin);
+      document.getElementById('btnAdminOpen').textContent = admin ? '⚙ Admin panel' : '⚙ Admin kirish';
+      if (!admin && document.getElementById('p-admin').classList.contains('active')) {
+        openPanel('p-streets', document.querySelector('.tab-btn'));
+      }
       renderAll();
     }
 
     function openPanel(id, btn) {
+      if (id === 'p-admin' && !isAdmin()) {
+        onAdminBtnClick();
+        return;
+      }
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
     }
 
     function renderAll() {
       const d = getData();
       const s = d.stats;
+      const admin = isAdmin();
+
       document.getElementById('statsBar').innerHTML = `
         <div class="stat"><strong>${s.pop}</strong><span>Aholi (${s.male} E / ${s.female} A)</span></div>
         <div class="stat"><strong>${s.families}</strong><span>Oilalar soni</span></div>
@@ -427,7 +455,7 @@
       document.getElementById('streetsList').innerHTML = d.streets.map((st, i) => `
         <div class="street-card">
           <div><strong>${st.name}</strong><span>${st.count} ta xonadon · ${st.owner}</span></div>
-          <button class="btn btn-danger btn-sm" title="O‘chirish" onclick="delStreet(${i})">✕</button>
+          ${admin ? `<button class="btn btn-danger btn-sm" title="O‘chirish" onclick="delStreet(${i})">✕</button>` : ''}
         </div>
       `).join('');
 
@@ -437,39 +465,42 @@
             <span class="role">${m.title}</span>
             <div>
               <strong style="margin-right:8px">${m.phone}</strong>
-              <button class="btn btn-danger btn-sm" onclick="delMember(${i})">O‘chirish</button>
+              ${admin ? `<button class="btn btn-danger btn-sm" onclick="delMember(${i})">O‘chirish</button>` : ''}
             </div>
           </div>
           <div class="meta">${m.meta}</div>
         </div>
       `).join('');
+
       document.getElementById('balBody').innerHTML = d.balance.map((r, i) => {
-        if (r.sec) return `<tr class="sec-row"><td colspan="4">${r.sec}</td></tr>`;
+        if (r.sec) return `<tr class="sec-row"><td colspan="${admin ? 4 : 3}">${r.sec}</td></tr>`;
         return `
           <tr>
             <td class="num">${r.n}</td>
             <td>${r.k}</td>
             <td class="val">${r.v}</td>
-            <td><button class="btn btn-danger btn-sm" onclick="delBalance(${i})">✕</button></td>
+            ${admin ? `<td><button class="btn btn-danger btn-sm" onclick="delBalance(${i})">✕</button></td>` : ''}
           </tr>
         `;
       }).join('');
 
-      document.getElementById('stPop').value = s.pop;
-      document.getElementById('stMale').value = s.male;
-      document.getElementById('stFemale').value = s.female;
-      document.getElementById('stFamilies').value = s.families;
-      document.getElementById('stHomes').value = s.homes;
-      document.getElementById('stLand').value = s.land;
-      document.getElementById('stGarden').value = s.garden;
-      document.getElementById('stRegistry').value = s.registry;
-
-      const c = getCreds();
-      document.getElementById('cfgUser').value = c.user;
-      document.getElementById('cfgPass').value = c.pass;
+      if (admin) {
+        document.getElementById('stPop').value = s.pop;
+        document.getElementById('stMale').value = s.male;
+        document.getElementById('stFemale').value = s.female;
+        document.getElementById('stFamilies').value = s.families;
+        document.getElementById('stHomes').value = s.homes;
+        document.getElementById('stLand').value = s.land;
+        document.getElementById('stGarden').value = s.garden;
+        document.getElementById('stRegistry').value = s.registry;
+        const c = getCreds();
+        document.getElementById('cfgUser').value = c.user;
+        document.getElementById('cfgPass').value = c.pass;
+      }
     }
 
     function saveStats() {
+      if (!isAdmin()) return;
       const d = getData();
       d.stats = {
         pop: document.getElementById('stPop').value,
@@ -488,6 +519,7 @@
     }
 
     function addStreet() {
+      if (!isAdmin()) return;
       const name = document.getElementById('newStName').value.trim();
       const count = document.getElementById('newStCount').value.trim() || '0';
       const owner = document.getElementById('newStOwner').value.trim() || '—';
@@ -501,6 +533,7 @@
       renderAll();
     }
     function delStreet(i) {
+      if (!isAdmin()) return;
       const d = getData();
       d.streets.splice(i, 1);
       saveData(d);
@@ -508,6 +541,7 @@
     }
 
     function addMember() {
+      if (!isAdmin()) return;
       const title = document.getElementById('newMemTitle').value.trim();
       const phone = document.getElementById('newMemPhone').value.trim() || '—';
       const meta = document.getElementById('newMemMeta').value.trim() || '—';
@@ -521,6 +555,7 @@
       renderAll();
     }
     function delMember(i) {
+      if (!isAdmin()) return;
       const d = getData();
       d.team.splice(i, 1);
       saveData(d);
@@ -528,6 +563,7 @@
     }
 
     function addBalanceRow() {
+      if (!isAdmin()) return;
       const n = document.getElementById('newBalNum').value.trim();
       const k = document.getElementById('newBalName').value.trim();
       const v = document.getElementById('newBalVal').value.trim() || '—';
@@ -541,6 +577,7 @@
       renderAll();
     }
     function delBalance(i) {
+      if (!isAdmin()) return;
       const d = getData();
       d.balance.splice(i, 1);
       saveData(d);
@@ -548,6 +585,7 @@
     }
 
     function saveCreds() {
+      if (!isAdmin()) return;
       const user = document.getElementById('cfgUser').value.trim();
       const pass = document.getElementById('cfgPass').value;
       if (!user || !pass) return;
@@ -557,6 +595,7 @@
     }
 
     function resetAll() {
+      if (!isAdmin()) return;
       if (!confirm('Barcha o‘zgarishlarni o‘chirib, boshlang‘ich holatga qaytarasizmi?')) return;
       localStorage.removeItem(STORE_KEY);
       renderAll();
@@ -570,7 +609,7 @@
       });
     }
 
-    if (sessionStorage.getItem(AUTH_KEY) === '1') showApp();
+    applyRoleUI();
   </script>
 </body>
 </html>
