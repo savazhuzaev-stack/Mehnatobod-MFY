@@ -86,6 +86,29 @@
     .role { color: var(--primary); font-weight: 700; }
     .meta { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
 
+    /* Gallery (Lavhalar) */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;
+    }
+    .photo-card {
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      background: #fff; display: flex; flex-direction: column;
+    }
+    .photo-card img {
+      width: 100%; height: 190px; object-fit: cover; cursor: pointer; display: block;
+    }
+    .photo-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .photo-title { font-weight: 700; color: var(--primary); font-size: 1rem; }
+    .photo-desc { color: var(--muted); font-size: 0.9rem; }
+    .photo-foot {
+      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--muted); padding-top: 6px;
+    }
+    .empty-msg {
+      text-align: center; color: var(--muted); padding: 28px 12px;
+      border: 1px dashed var(--border); border-radius: 14px; background: #f8faf9;
+    }
+
     .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .filter-row input {
       flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 10px;
@@ -118,17 +141,18 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .form-group { text-align: left; margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    .form-group input {
+    .form-group input, .form-group textarea {
       width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.95rem;
+      border-radius: 10px; font-size: 0.95rem; font-family: inherit;
     }
     .msg-ok { color: var(--primary-2); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+    .msg-err { color: var(--danger); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
 
-    /* Login Modal (faqat Admin kirish tugmasi bosilganda) */
-    #loginModal {
+    /* Login Modal */
+    #loginModal, #lightboxModal {
       display: none; position: fixed; inset: 0; z-index: 9999;
       align-items: center; justify-content: center; padding: 16px;
-      background: rgba(13, 59, 35, 0.72);
+      background: rgba(13, 59, 35, 0.78);
     }
     .login-box {
       background: #fff; border-radius: 20px; padding: 28px 24px;
@@ -143,6 +167,15 @@
       font-size: 1.25rem; cursor: pointer; color: var(--muted);
     }
     #loginErr { color: var(--danger); font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
+
+    .lightbox-inner { max-width: 920px; width: 100%; text-align: center; color: #fff; position: relative; }
+    .lightbox-inner img { max-width: 100%; max-height: 78vh; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .lightbox-caption { margin-top: 10px; font-size: 0.98rem; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 22px; background: rgba(255,255,255,0.2);
+      color: #fff; border: none; border-radius: 999px; width: 40px; height: 40px;
+      font-size: 1.2rem; cursor: pointer;
+    }
 
     .admin-only { display: none; }
     body.is-admin .admin-only { display: inline-block; }
@@ -173,12 +206,22 @@
     </form>
   </div>
 
+  <!-- LIGHTBOX -->
+  <div id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
   <header>
     <h1>Mehnatobod MFY (Toshloq tumani)</h1>
     <p>Farg‘ona viloyati — “Маҳалла еттилиги” va 01.01.2026 holatiga balans ma’lumotlari.</p>
     <div class="switch-bar">
       <button class="tab-btn active" onclick="openPanel('p-streets', this)">Ko‘chalar</button>
       <button class="tab-btn" onclick="openPanel('p-team', this)">MFY yettiligi</button>
+      <button class="tab-btn" onclick="openPanel('p-gallery', this)">Lavhalar</button>
       <button class="tab-btn" onclick="openPanel('p-balance', this)">Balans (I–XV bo‘limlar)</button>
       <button class="tab-btn" id="btnAdminOpen" onclick="onAdminBtnClick()">⚙ Admin kirish</button>
       <button class="tab-btn logout admin-only" onclick="logout()">Admin chiqish</button>
@@ -198,6 +241,12 @@
     <section id="p-team" class="panel">
       <h2>“Маҳалла еттилиги” аъзолари</h2>
       <div id="teamList"></div>
+    </section>
+
+    <!-- LAVHALAR -->
+    <section id="p-gallery" class="panel">
+      <h2>MFY yettiligi faoliyatidan lavhalar</h2>
+      <div class="gallery-grid" id="galleryList"></div>
     </section>
 
     <!-- BALANS -->
@@ -221,7 +270,7 @@
       </div>
     </section>
 
-    <!-- ADMIN PANEL (faqat login qilinganda ko'rinadi) -->
+    <!-- ADMIN PANEL -->
     <section id="p-admin" class="panel">
       <h2>Admin panel — ma’lumotlarni boshqarish</h2>
 
@@ -281,13 +330,42 @@
         <button class="btn btn-danger btn-sm" style="margin-left:8px" onclick="resetAll()">Boshlang‘ich holatga qaytarish</button>
         <div id="credMsg" class="msg-ok"></div>
       </div>
+
+      <div class="admin-section">
+        <h3>6. MFY yettiligi faoliyatidan lavhalar (rasm qo‘shish)</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Rasm fayli (JPG / PNG)</label>
+            <input type="file" id="photoFile" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label>Yoki rasm havolasi (URL)</label>
+            <input type="text" id="photoUrl" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>Sarlavha / tadbir nomi</label>
+            <input type="text" id="photoTitle" placeholder="Masalan: Tomorqa ko‘rigi" />
+          </div>
+          <div class="form-group">
+            <label>Sana</label>
+            <input type="date" id="photoDate" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Qisqacha izoh</label>
+          <textarea id="photoDesc" rows="2" placeholder="Faoliyat haqida qisqacha ma’lumot..."></textarea>
+        </div>
+        <button class="btn btn-outline" onclick="addPhoto()">Lavha qo‘shish</button>
+        <div id="photoMsg" class="msg-ok"></div>
+        <div id="photoErr" class="msg-err"></div>
+      </div>
     </section>
   </main>
 
   <footer>© 2026 Mehnatobod MFY (Toshloq tumani) — Ombor daftari asosida</footer>
 
   <script>
-    const STORE_KEY = 'mehnatobod_mfy_data_v3';
+    const STORE_KEY = 'mehnatobod_mfy_data_v4';
     const CRED_KEY  = 'mehnatobod_mfy_cred_v3';
     const AUTH_KEY  = 'mehnatobod_mfy_auth_v3';
     const DEFAULT_CRED = { user: 'admin', pass: 'mehnatobod2026' };
@@ -314,6 +392,7 @@
         { title: '6. Ижтимоий ходим — Алиқулова Гулноза Азимжоновна', phone: '+99899-787-60-73', meta: '1973 йил, Тошлоқ тумани · Тайинланган (hujjatda): 16.12.1924 й. · Манзил: “Найманбўстон” МФЙ, Катта кўчаси, 54-уй' },
         { title: '7. Солиқ инспектори — Рустамов Ойбек Рустам ўғли', phone: '+99890-835-98-99', meta: 'Фар-она туман · Тайинланган: 08.11.2025 й. · Манзил: Фар-она тумани, “Зилол” МФЙ, Мустақиллик кўчаси, 363-уй · Ko‘cha: “Райхон” (41)' }
       ],
+      gallery: [],
       balance: [
         { sec: 'I. Маҳалла ҳақида умумий маълумот' },
         { n: '1', k: 'Маҳалла ташкил топган йили', v: '—' },
@@ -372,16 +451,18 @@
       ]
     };
 
-    function isAdmin() {
-      return sessionStorage.getItem(AUTH_KEY) === '1';
-    }
+    function isAdmin() { return sessionStorage.getItem(AUTH_KEY) === '1'; }
     function getCreds() {
       try { return JSON.parse(localStorage.getItem(CRED_KEY)) || DEFAULT_CRED; }
       catch { return DEFAULT_CRED; }
     }
     function getData() {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA)); }
-      catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (!parsed) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        if (!Array.isArray(parsed.gallery)) parsed.gallery = [];
+        return parsed;
+      } catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
     }
     function saveData(d) {
       localStorage.setItem(STORE_KEY, JSON.stringify(d));
@@ -389,16 +470,13 @@
 
     function onAdminBtnClick() {
       if (isAdmin()) {
-        const adminBtn = document.querySelectorAll('.tab-btn')[3];
-        openPanel('p-admin', adminBtn);
+        openPanel('p-admin', document.getElementById('btnAdminOpen'));
       } else {
         document.getElementById('loginErr').textContent = '';
         document.getElementById('loginModal').style.display = 'flex';
       }
     }
-    function closeLogin() {
-      document.getElementById('loginModal').style.display = 'none';
-    }
+    function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
     function doLogin(e) {
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim();
@@ -429,14 +507,15 @@
     }
 
     function openPanel(id, btn) {
-      if (id === 'p-admin' && !isAdmin()) {
-        onAdminBtnClick();
-        return;
-      }
+      if (id === 'p-admin' && !isAdmin()) { onAdminBtnClick(); return; }
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       if (btn) btn.classList.add('active');
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
     function renderAll() {
@@ -445,16 +524,16 @@
       const admin = isAdmin();
 
       document.getElementById('statsBar').innerHTML = `
-        <div class="stat"><strong>${s.pop}</strong><span>Aholi (${s.male} E / ${s.female} A)</span></div>
-        <div class="stat"><strong>${s.families}</strong><span>Oilalar soni</span></div>
-        <div class="stat"><strong>${s.homes}</strong><span>Xonadonlar / tomorqa</span></div>
-        <div class="stat"><strong>${s.land} ga</strong><span>Umumiy yer (${s.garden} ga tomorqa)</span></div>
-        <div class="stat"><strong>${s.registry}</strong><span>Reyestrdagi oilalar</span></div>
+        <div class="stat"><strong>${esc(s.pop)}</strong><span>Aholi (${esc(s.male)} E / ${esc(s.female)} A)</span></div>
+        <div class="stat"><strong>${esc(s.families)}</strong><span>Oilalar soni</span></div>
+        <div class="stat"><strong>${esc(s.homes)}</strong><span>Xonadonlar / tomorqa</span></div>
+        <div class="stat"><strong>${esc(s.land)} ga</strong><span>Umumiy yer (${esc(s.garden)} ga tomorqa)</span></div>
+        <div class="stat"><strong>${esc(s.registry)}</strong><span>Reyestrdagi oilalar</span></div>
       `;
 
       document.getElementById('streetsList').innerHTML = d.streets.map((st, i) => `
         <div class="street-card">
-          <div><strong>${st.name}</strong><span>${st.count} ta xonadon · ${st.owner}</span></div>
+          <div><strong>${esc(st.name)}</strong><span>${esc(st.count)} ta xonadon · ${esc(st.owner)}</span></div>
           ${admin ? `<button class="btn btn-danger btn-sm" title="O‘chirish" onclick="delStreet(${i})">✕</button>` : ''}
         </div>
       `).join('');
@@ -462,23 +541,41 @@
       document.getElementById('teamList').innerHTML = d.team.map((m, i) => `
         <div class="member-card">
           <div class="member-top">
-            <span class="role">${m.title}</span>
+            <span class="role">${esc(m.title)}</span>
             <div>
-              <strong style="margin-right:8px">${m.phone}</strong>
+              <strong style="margin-right:8px">${esc(m.phone)}</strong>
               ${admin ? `<button class="btn btn-danger btn-sm" onclick="delMember(${i})">O‘chirish</button>` : ''}
             </div>
           </div>
-          <div class="meta">${m.meta}</div>
+          <div class="meta">${esc(m.meta)}</div>
         </div>
       `).join('');
 
+      if (!d.gallery.length) {
+        document.getElementById('galleryList').innerHTML = `<div class="empty-msg">Hozircha lavhalar qo‘shilmagan. Admin panel orqali rasm joylashingiz mumkin.</div>`;
+      } else {
+        document.getElementById('galleryList').innerHTML = d.gallery.map((g, i) => `
+          <div class="photo-card">
+            <img src="${esc(g.src)}" alt="${esc(g.title)}" onclick="openLightbox(${i})" />
+            <div class="photo-body">
+              <div class="photo-title">${esc(g.title || 'Faoliyat lavhasi')}</div>
+              ${g.desc ? `<div class="photo-desc">${esc(g.desc)}</div>` : ''}
+              <div class="photo-foot">
+                <span>${esc(g.date || '')}</span>
+                ${admin ? `<button class="btn btn-danger btn-sm" onclick="delPhoto(${i})">O‘chirish</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
       document.getElementById('balBody').innerHTML = d.balance.map((r, i) => {
-        if (r.sec) return `<tr class="sec-row"><td colspan="${admin ? 4 : 3}">${r.sec}</td></tr>`;
+        if (r.sec) return `<tr class="sec-row"><td colspan="${admin ? 4 : 3}">${esc(r.sec)}</td></tr>`;
         return `
           <tr>
-            <td class="num">${r.n}</td>
-            <td>${r.k}</td>
-            <td class="val">${r.v}</td>
+            <td class="num">${esc(r.n)}</td>
+            <td>${esc(r.k)}</td>
+            <td class="val">${esc(r.v)}</td>
             ${admin ? `<td><button class="btn btn-danger btn-sm" onclick="delBalance(${i})">✕</button></td>` : ''}
           </tr>
         `;
@@ -497,6 +594,81 @@
         document.getElementById('cfgUser').value = c.user;
         document.getElementById('cfgPass').value = c.pass;
       }
+    }
+
+    function openLightbox(i) {
+      const g = getData().gallery[i];
+      if (!g) return;
+      document.getElementById('lbImg').src = g.src;
+      document.getElementById('lbCaption').textContent = `${g.title || ''} ${g.date ? '(' + g.date + ')' : ''} — ${g.desc || ''}`.trim();
+      document.getElementById('lightboxModal').style.display = 'flex';
+    }
+    function closeLightbox() { document.getElementById('lightboxModal').style.display = 'none'; }
+
+    function compressFile(file, maxW = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addPhoto() {
+      if (!isAdmin()) return;
+      const fileInput = document.getElementById('photoFile');
+      const urlVal = document.getElementById('photoUrl').value.trim();
+      const title = document.getElementById('photoTitle').value.trim();
+      const date = document.getElementById('photoDate').value;
+      const desc = document.getElementById('photoDesc').value.trim();
+      const msgEl = document.getElementById('photoMsg');
+      const errEl = document.getElementById('photoErr');
+      msgEl.textContent = ''; errEl.textContent = '';
+
+      let src = urlVal;
+      if (fileInput.files && fileInput.files[0]) {
+        try { src = await compressFile(fileInput.files[0]); }
+        catch { errEl.textContent = 'Rasmni o‘qishda xatolik yuz berdi.'; return; }
+      }
+      if (!src) { errEl.textContent = 'Rasm faylini tanlang yoki havola kiriting.'; return; }
+
+      const d = getData();
+      d.gallery.unshift({ src, title, date, desc });
+      try {
+        saveData(d);
+      } catch {
+        errEl.textContent = 'Brauzer xotirasi to‘ldi. Kichikroq rasm yoki URL havola ishlating.';
+        return;
+      }
+      fileInput.value = '';
+      document.getElementById('photoUrl').value = '';
+      document.getElementById('photoTitle').value = '';
+      document.getElementById('photoDate').value = '';
+      document.getElementById('photoDesc').value = '';
+      renderAll();
+      msgEl.textContent = 'Lavha qo‘shildi!';
+      setTimeout(() => msgEl.textContent = '', 2500);
+    }
+
+    function delPhoto(i) {
+      if (!isAdmin()) return;
+      const d = getData();
+      d.gallery.splice(i, 1);
+      saveData(d);
+      renderAll();
     }
 
     function saveStats() {
