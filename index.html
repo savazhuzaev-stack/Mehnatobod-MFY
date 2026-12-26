@@ -14,6 +14,7 @@
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(20, 83, 50, 0.14);
+      --danger: #b91c1c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -26,13 +27,48 @@
         var(--bg);
       min-height: 100vh;
     }
+
+    /* Login Overlay */
+    #loginScreen {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: linear-gradient(135deg, #0d3b23, #1a6b42, #2b945e);
+    }
+    .login-box {
+      background: #fff; border-radius: 20px; padding: 32px 26px;
+      width: 100%; max-width: 390px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      text-align: center;
+    }
+    .login-box h1 { color: var(--primary); font-size: 1.45rem; margin-bottom: 6px; }
+    .login-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .form-group { text-align: left; margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.95rem;
+    }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 16px;
+      font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-2); }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-outline { background: var(--accent); color: var(--primary); border: 1px solid var(--border); }
+    #loginErr { color: var(--danger); font-size: 0.88rem; margin-top: 10px; min-height: 20px; }
+
+    /* Main App */
+    #app { display: none; }
     header {
       position: relative; overflow: hidden; color: #fff;
-      padding: 46px 20px; text-align: center;
+      padding: 40px 20px 32px; text-align: center;
       background: linear-gradient(135deg, #0d3b23, #1a6b42, #2b945e);
     }
     header h1 { font-size: 2rem; margin-bottom: 8px; }
-    header p { max-width: 760px; margin: 0 auto 20px; opacity: 0.95; }
+    header p { max-width: 760px; margin: 0 auto 18px; opacity: 0.95; }
     .switch-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .tab-btn {
       border: 1px solid rgba(255,255,255,0.35);
@@ -42,6 +78,7 @@
     }
     .tab-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.28); }
     .tab-btn.active { background: #fff; color: var(--primary); }
+    .tab-btn.logout { background: rgba(185,28,28,0.85); border-color: rgba(255,255,255,0.25); }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
     .stats {
@@ -62,14 +99,14 @@
     .panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .panel h2 {
-      font-size: 1.28rem; color: var(--primary);
+      font-size: 1.25rem; color: var(--primary);
       border-left: 4px solid var(--primary-2); padding-left: 10px; margin: 0 0 14px;
     }
 
-    .streets { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .streets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .street-card {
       background: var(--accent); border: 1px solid rgba(20,83,50,0.18);
-      border-radius: 12px; padding: 14px;
+      border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: start; gap: 8px;
     }
     .street-card strong { color: var(--primary); display: block; font-size: 1.03rem; }
     .street-card span { color: var(--muted); font-size: 0.9rem; }
@@ -78,7 +115,7 @@
       border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
       margin-bottom: 12px; background: #fff;
     }
-    .member-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .member-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
     .role { color: var(--primary); font-weight: 700; }
     .meta { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
 
@@ -94,286 +131,315 @@
     tr.sec-row td { background: #145332; color: #fff; font-weight: 700; }
     td.num { font-weight: 700; color: var(--primary); white-space: nowrap; }
     td.val { font-weight: 600; white-space: nowrap; }
+
+    /* Admin Grid */
+    .admin-section {
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      margin-bottom: 18px; background: #f8faf9;
+    }
+    .admin-section h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.05rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .msg-ok { color: var(--primary-2); font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+
     footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 16px 40px; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Mehnatobod MFY (Toshloq tumani)</h1>
-    <p>Farg‘ona viloyati — “Маҳалла еттилиги” va 01.01.2026 holatiga balans ma’lumotlari (Ombor daftari asosida).</p>
-    <div class="switch-bar">
-      <button class="tab-btn active" onclick="openPanel('p-streets', this)">Ko‘chalar</button>
-      <button class="tab-btn" onclick="openPanel('p-team', this)">MFY yettiligi</button>
-      <button class="tab-btn" onclick="openPanel('p-balance', this)">Balans (I–XV bo‘limlar)</button>
-    </div>
-  </header>
 
-  <main class="container">
-    <div class="stats">
-      <div class="stat"><strong>3 256</strong><span>Aholi (1 654 E / 1 602 A)</span></div>
-      <div class="stat"><strong>714</strong><span>Oilalar soni</span></div>
-      <div class="stat"><strong>632</strong><span>Xonadonlar / tomorqa</span></div>
-      <div class="stat"><strong>121 ga</strong><span>Umumiy yer (48 ga tomorqa)</span></div>
-      <div class="stat"><strong>72</strong><span>Reyestrdagi oilalar</span></div>
-    </div>
-
-    <section id="p-streets" class="panel active">
-      <h2>Biriktirilgan ko‘chalar va xonadonlar</h2>
-      <div class="streets">
-        <div class="street-card"><strong>“Осиё” кўчаси</strong><span>109 ta xonadon · Rais</span></div>
-        <div class="street-card"><strong>“Маъшал” кўчаси</strong><span>108 ta xonadon · Hokim yordamchisi</span></div>
-        <div class="street-card"><strong>“Миришкор” кўчаси</strong><span>104 ta xonadon · Xotin-qizlar faoli</span></div>
-        <div class="street-card"><strong>“Тараннум” кўчаси</strong><span>64 ta xonadon · Yoshlar yetakchisi</span></div>
-        <div class="street-card"><strong>“Хушнуд” кўчаси</strong><span>109 ta xonadon · Profilaktika inspektori</span></div>
-        <div class="street-card"><strong>“Райхон” кўчаси</strong><span>41 ta xonadon · Soliq inspektori</span></div>
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen">
+    <form class="login-box" onsubmit="doLogin(event)">
+      <h1>Mehnatobod MFY</h1>
+      <p>Ma’lumotlar portaliga kirish uchun login va parolni kiriting</p>
+      <div class="form-group">
+        <label>Login</label>
+        <input type="text" id="loginUser" placeholder="Login" required autocomplete="username" />
       </div>
-    </section>
-
-    <section id="p-team" class="panel">
-      <h2>“Маҳалла еттилиги” аъзолари (hujjatdagi 7 nafar)</h2>
-
-      <div class="member-card">
-        <div class="member-top"><span class="role">1. Маҳалла раиси — Махкамов Абдусаттор Эгамбердиевич</span><strong>+99877-008-07-80</strong></div>
-        <div class="meta">1980 йил, Тошлоқ тумани · Тайинланган: 27.12.2025 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 46-уй · Ko‘cha: “Осиё” (109)</div>
+      <div class="form-group">
+        <label>Parol</label>
+        <input type="password" id="loginPass" placeholder="Parol" required autocomplete="current-password" />
       </div>
+      <button type="submit" class="btn btn-primary">Kirish</button>
+      <div id="loginErr"></div>
+    </form>
+  </div>
 
-      <div class="member-card">
-        <div class="member-top"><span class="role">2. Ҳоким ёрдамчиси — Авазхўжаев Фаррух Нормаджон ўғли</span><strong>+99833-425-13-13</strong></div>
-        <div class="meta">1998 йил, Тошлоқ тумани · Тайинланган: 19.04.2025 й. · Манзил: “Чек” МФЙ, Истиқбол 2-тор кўчаси, 3-уй · Ko‘cha: “Маъшал” (108)</div>
+  <!-- MAIN PORTAL -->
+  <div id="app">
+    <header>
+      <h1>Mehnatobod MFY (Toshloq tumani)</h1>
+      <p>Farg‘ona viloyati — “Маҳалла еттилиги” va 01.01.2026 holatiga balans ma’lumotlari.</p>
+      <div class="switch-bar">
+        <button class="tab-btn active" onclick="openPanel('p-streets', this)">Ko‘chalar</button>
+        <button class="tab-btn" onclick="openPanel('p-team', this)">MFY yettiligi</button>
+        <button class="tab-btn" onclick="openPanel('p-balance', this)">Balans (I–XV bo‘limlar)</button>
+        <button class="tab-btn" onclick="openPanel('p-admin', this)">⚙ Admin panel</button>
+        <button class="tab-btn logout" onclick="logout()">Chiqish</button>
       </div>
+    </header>
 
-      <div class="member-card">
-        <div class="member-top"><span class="role">3. Хотин-қизлар фаоли — Мирзакаримова Қундузхон Машрабовна</span><strong>+99899-408-72-25</strong></div>
-        <div class="meta">1971 йил, Тошлоқ тумани · Тайинланган: 03.09.2022 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 26-уй · Ko‘cha: “Миришкор” (104)</div>
-      </div>
+    <main class="container">
+      <div class="stats" id="statsBar"></div>
 
-      <div class="member-card">
-        <div class="member-top"><span class="role">4. Ёшлар етакчиси — Ўсаралиев Жамшидбек Хомидович</span><strong>+99899-644-58-93</strong></div>
-        <div class="meta">1991 йил, Тошлоқ тумани · Тайинланган: 19.01.2022 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 65-уй · Ko‘cha: “Тараннум” (64)</div>
-      </div>
+      <!-- KO'CHALAR -->
+      <section id="p-streets" class="panel active">
+        <h2>Biriktirilgan ko‘chalar va xonadonlar</h2>
+        <div class="streets" id="streetsList"></div>
+      </section>
 
-      <div class="member-card">
-        <div class="member-top"><span class="role">5. Профилактика инспектори — Мамажонов Фаррухбек Ботиржон ўғли</span><strong>+99877-375-23-23</strong></div>
-        <div class="meta">1991 йил, Тошлоқ тумани · Тайинланган: 28.03.2020 й. · Манзил: Фарғона шаҳар · Ko‘cha: “Хушнуд” (109)</div>
-      </div>
+      <!-- MFY YETTILIGI -->
+      <section id="p-team" class="panel">
+        <h2>“Маҳалла еттилиги” аъзолари</h2>
+        <div id="teamList"></div>
+      </section>
 
-      <div class="member-card">
-        <div class="member-top"><span class="role">6. Ижтимоий ходим — Алиқулова Гулноза Азимжоновна</span><strong>+99899-787-60-73</strong></div>
-        <div class="meta">1973 йил, Тошлоқ тумани · Тайинланган (hujjatda): 16.12.1924 й. · Манзил: “Найманбўстон” МФЙ, Катта кўчаси, 54-уй</div>
-      </div>
+      <!-- BALANS -->
+      <section id="p-balance" class="panel">
+        <h2>Balans (01.01.2026 holatiga) — har bir band alohida</h2>
+        <div class="filter-row">
+          <input id="balSearch" type="text" placeholder="Band raqami, nomi yoki qiymati bo‘yicha qidirish..." oninput="filterBalance()" />
+        </div>
+        <div class="table-wrap">
+          <table id="balTable">
+            <thead>
+              <tr>
+                <th style="width:70px">№</th>
+                <th>Ko‘rsatkich</th>
+                <th style="width:200px">Qiymat</th>
+                <th style="width:80px">Amal</th>
+              </tr>
+            </thead>
+            <tbody id="balBody"></tbody>
+          </table>
+        </div>
+      </section>
 
-      <div class="member-card">
-        <div class="member-top"><span class="role">7. Солиқ инспектори — Рустамов Ойбек Рустам ўғли</span><strong>+99890-835-98-99</strong></div>
-        <div class="meta">Фар-она туман · Тайинланган: 08.11.2025 й. · Манзил: Фар-она тумани, “Зилол” МФЙ, Мустақиллик кўчаси, 363-уй · Ko‘cha: “Райхон” (41)</div>
-      </div>
-    </section>
+      <!-- ADMIN PANEL -->
+      <section id="p-admin" class="panel">
+        <h2>Admin panel — ma’lumotlarni boshqarish</h2>
 
-    <section id="p-balance" class="panel">
-      <h2>Balans (01.01.2026 holatiga) — har bir band alohida</h2>
-      <div class="filter-row">
-        <input id="balSearch" type="text" placeholder="Band raqami, nomi yoki qiymati bo‘yicha qidirish..." oninput="filterBalance()" />
-      </div>
-      <div class="table-wrap">
-        <table id="balTable">
-          <thead>
-            <tr>
-              <th style="width:70px">№</th>
-              <th>Ko‘rsatkich</th>
-              <th style="width:220px">Qiymat</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="sec-row"><td colspan="3">I. Маҳалла ҳақида умумий маълумот</td></tr>
-            <tr><td class="num">1</td><td>Маҳалла ташкил топган йили</td><td class="val">—</td></tr>
-            <tr><td class="num">2</td><td>Умумий ер майдони (гектар)</td><td class="val">121</td></tr>
-            <tr><td class="num">3</td><td>Ихтисослашуви (драйвери)</td><td class="val">Қишлоқ хўжалик ва чорвачилик</td></tr>
-            <tr><td class="num">4</td><td>Қўшни давлатлар билан чегараси</td><td class="val">Йўқ</td></tr>
-            <tr><td class="num">5</td><td>Кўчалар сони (а+б+с)</td><td class="val">6</td></tr>
-            <tr><td class="num">6</td><td>а) асосий кўчалар сони (1. Осиё)</td><td class="val">1</td></tr>
-            <tr><td class="num">7</td><td>б) тор кўчалар сони</td><td class="val">—</td></tr>
-            <tr><td class="num">8</td><td>с) берк кўчалар сони</td><td class="val">—</td></tr>
-            <tr><td class="num">9</td><td>Якка тартибдаги уйлар сони</td><td class="val">632</td></tr>
-            <tr><td class="num">10</td><td>Кўп қаватли уйлар сони</td><td class="val">0</td></tr>
-            <tr><td class="num">11</td><td>Хонадонлар сони</td><td class="val">632</td></tr>
-            <tr><td class="num">12</td><td>Шундан, кўп қаватли уйлардаги хонадонлар</td><td class="val">0</td></tr>
-            <tr><td class="num">13</td><td>Оилалар сони</td><td class="val">714</td></tr>
-            <tr><td class="num">14</td><td>Якка тартибдаги хонадонлардаги оилалар</td><td class="val">714</td></tr>
-            <tr><td class="num">15</td><td>Кўп қаватли уйлардаги хонадонлардаги оилалар</td><td class="val">—</td></tr>
-            <tr><td class="num">16</td><td>Томорқаси бор хонадонлар сони</td><td class="val">632</td></tr>
-            <tr><td class="num">17</td><td>Умумий томорқа майдони (га)</td><td class="val">48</td></tr>
-            <tr><td class="num">18</td><td>Томорқадан 3 марта ҳосил оладиган хонадонлар сони</td><td class="val">125</td></tr>
-            <tr><td class="num">19</td><td>Дала томорқаси мавжуд хонадонлар сони</td><td class="val">—</td></tr>
-            <tr><td class="num">20</td><td>Ижара асосида олинган ерлари (деҳқон хўжалик) бор хонадонлар</td><td class="val">225</td></tr>
-            <tr><td class="num">21</td><td>Томорқасида иссиқхона ташкил этган хонадонлар</td><td class="val">—</td></tr>
-            <tr><td class="num">22</td><td>2026 йил кўчат экиш режаси (жами)</td><td class="val">2500</td></tr>
-            <tr><td class="num">23</td><td>Мевали кўчатлар</td><td class="val">2000</td></tr>
-            <tr><td class="num">24</td><td>Манзарали кўчатлар</td><td class="val">500</td></tr>
+        <!-- Asosiy ko'rsatkichlar -->
+        <div class="admin-section">
+          <h3>1. Asosiy raqamlarni yangilash</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Aholi soni</label><input id="stPop" /></div>
+            <div class="form-group"><label>Erkaklar</label><input id="stMale" /></div>
+            <div class="form-group"><label>Ayollar</label><input id="stFemale" /></div>
+            <div class="form-group"><label>Oilalar soni</label><input id="stFamilies" /></div>
+            <div class="form-group"><label>Xonadonlar / tomorqa</label><input id="stHomes" /></div>
+            <div class="form-group"><label>Umumiy yer (ga)</label><input id="stLand" /></div>
+            <div class="form-group"><label>Tomorqa yer (ga)</label><input id="stGarden" /></div>
+            <div class="form-group"><label>Reyestrdagi oilalar</label><input id="stRegistry" /></div>
+          </div>
+          <button class="btn btn-outline" onclick="saveStats()">Saqlash</button>
+          <div id="statsMsg" class="msg-ok"></div>
+        </div>
 
-            <tr class="sec-row"><td colspan="3">II. Демографик кўрсаткичлар</td></tr>
-            <tr><td class="num">25</td><td>Аҳоли сони</td><td class="val">3256</td></tr>
-            <tr><td class="num">26</td><td>Эркаклар</td><td class="val">1654</td></tr>
-            <tr><td class="num">27</td><td>Аёллар</td><td class="val">1602</td></tr>
-            <tr><td class="num">28</td><td>Мактаб ёшигача бўлган болалар (0–6 ёш)</td><td class="val">283</td></tr>
-            <tr><td class="num">29</td><td>Вояга етмаганлар (0–18 ёш)</td><td class="val">846</td></tr>
-            <tr><td class="num">30</td><td>Ёшлар (14–30 ёш)</td><td class="val">842</td></tr>
-            <tr><td class="num">31</td><td>Кексалар (60 ёш ва ундан катталар)</td><td class="val">619</td></tr>
+        <!-- Yangi ko'cha qo'shish -->
+        <div class="admin-section">
+          <h3>2. Yangi ko‘cha qo‘shish</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Ko‘cha nomi</label><input id="newStName" placeholder="Masalan: “Янги ҳаёт” кўчаси" /></div>
+            <div class="form-group"><label>Xonadonlar soni</label><input id="newStCount" type="number" placeholder="Masalan: 55" /></div>
+            <div class="form-group"><label>Mas’ul</label><input id="newStOwner" placeholder="Masalan: Rais" /></div>
+          </div>
+          <button class="btn btn-outline" onclick="addStreet()">Ko‘cha qo‘shish</button>
+        </div>
 
-            <tr class="sec-row"><td colspan="3">III. Аҳолининг этник таркиби (жами 3256)</td></tr>
-            <tr><td class="num">32</td><td>Ўзбек</td><td class="val">3246</td></tr>
-            <tr><td class="num">33</td><td>Қорақалпоқ</td><td class="val">—</td></tr>
-            <tr><td class="num">34</td><td>Рус</td><td class="val">2</td></tr>
-            <tr><td class="num">35</td><td>Қирғиз</td><td class="val">3</td></tr>
-            <tr><td class="num">36</td><td>Қозоқ</td><td class="val">—</td></tr>
-            <tr><td class="num">37</td><td>Туркман</td><td class="val">—</td></tr>
-            <tr><td class="num">38</td><td>Тожик</td><td class="val">—</td></tr>
-            <tr><td class="num">39</td><td>Татар</td><td class="val">5</td></tr>
-            <tr><td class="num">40</td><td>Уйғур</td><td class="val">—</td></tr>
-            <tr><td class="num">41</td><td>Корейс</td><td class="val">—</td></tr>
-            <tr><td class="num">42</td><td>Бошқалар</td><td class="val">—</td></tr>
+        <!-- Yangi xodim qo'shish -->
+        <div class="admin-section">
+          <h3>3. MFY yettiligiga yangi xodim qo‘shish</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Lavozimi va F.I.Sh.</label><input id="newMemTitle" placeholder="Lavozim — F.I.Sh." /></div>
+            <div class="form-group"><label>Telefon raqami</label><input id="newMemPhone" placeholder="+99890-000-00-00" /></div>
+            <div class="form-group"><label>Qo‘shimcha ma’lumot</label><input id="newMemMeta" placeholder="Tug‘ilgan yil, manzil, ko‘cha..." /></div>
+          </div>
+          <button class="btn btn-outline" onclick="addMember()">Xodim qo‘shish</button>
+        </div>
 
-            <tr class="sec-row"><td colspan="3">IV. Аҳолининг ижтимоий ҳолати</td></tr>
-            <tr><td class="num">43</td><td>Пенсионерлар</td><td class="val">532</td></tr>
-            <tr><td class="num">44</td><td>Шундан, аёл пенсионерлар</td><td class="val">318</td></tr>
-            <tr><td class="num">45</td><td>Боқувчисини йўқотган оилалар</td><td class="val">21</td></tr>
-            <tr><td class="num">46</td><td>Ўзгалар парваришига муҳтож ёлғиз яшовчи / кексалар</td><td class="val">—</td></tr>
-            <tr><td class="num">47</td><td>Васийлик ва ҳомийликка олинган болалар</td><td class="val">2</td></tr>
-            <tr><td class="num">48</td><td>Оилага тарбия (патронат)га олинган болалар</td><td class="val">—</td></tr>
-            <tr><td class="num">49</td><td>Оилавий болалар уйига берилган болалар</td><td class="val">—</td></tr>
-            <tr><td class="num">50</td><td>Ногиронлиги бор фуқаролар (1, 2, 3-гуруҳ)</td><td class="val">74</td></tr>
-            <tr><td class="num">51</td><td>1-гуруҳ ногиронлиги борлар</td><td class="val">14</td></tr>
-            <tr><td class="num">52</td><td>2-гуруҳ ногиронлиги борлар</td><td class="val">54</td></tr>
-            <tr><td class="num">53</td><td>3-гуруҳ ногиронлиги борлар</td><td class="val">6</td></tr>
-            <tr><td class="num">54</td><td>“Аёллар дафтари”га киритилган хотин-қизлар</td><td class="val">—</td></tr>
-            <tr><td class="num">55</td><td>“Ёшлар дафтари”га киритилган ёшлар</td><td class="val">8</td></tr>
-            <tr><td class="num">56</td><td>Эҳтиёжманд “Уникал” оилалар сони</td><td class="val">18</td></tr>
-            <tr><td class="num">57</td><td>“Уникал” оилалардаги оила аъзолари сони</td><td class="val">93</td></tr>
-            <tr><td class="num">58</td><td>Жами реестрлардаги оилалар сони (а+б)</td><td class="val">72</td></tr>
-            <tr><td class="num">59</td><td>Реестрлардаги оила аъзолари сони</td><td class="val">469</td></tr>
-            <tr><td class="num">60</td><td>а) “Ижтимоий ҳимоя ягона реестри”даги оилалар</td><td class="val">42</td></tr>
-            <tr><td class="num">61</td><td>а1) Ягона реестрдаги оила аъзолари</td><td class="val">181</td></tr>
-            <tr><td class="num">62</td><td>б) “Камбағал оилалар реестри”даги оилалар</td><td class="val">30</td></tr>
-            <tr><td class="num">63</td><td>в1) Камбағал оилалар реестридаги оила аъзолари</td><td class="val">288</td></tr>
-            <tr><td class="num">64</td><td>Иккинчи жаҳон уруши қатнашчилари</td><td class="val">—</td></tr>
-            <tr><td class="num">65</td><td>Фронт ортида қатнашган фуқаролар</td><td class="val">—</td></tr>
-            <tr><td class="num">66</td><td>Байналминал жангчилар ва Чернобиль АЭС қатнашчилари</td><td class="val">6</td></tr>
+        <!-- Balansga yangi band qo'shish -->
+        <div class="admin-section">
+          <h3>4. Balansga yangi band qo‘shish</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Band №</label><input id="newBalNum" placeholder="182" /></div>
+            <div class="form-group"><label>Ko‘rsatkich nomi</label><input id="newBalName" placeholder="Yangi ko‘rsatkich" /></div>
+            <div class="form-group"><label>Qiymati</label><input id="newBalVal" placeholder="10" /></div>
+          </div>
+          <button class="btn btn-outline" onclick="addBalanceRow()">Band qo‘shish</button>
+        </div>
 
-            <tr class="sec-row"><td colspan="3">V. Аҳоли бандлиги</td></tr>
-            <tr><td class="num">67</td><td>Ишсизлар</td><td class="val">23</td></tr>
-            <tr><td class="num">68</td><td>Ишсиз ёшлар</td><td class="val">5</td></tr>
-            <tr><td class="num">69</td><td>Ишсиз хотин-қизлар</td><td class="val">18</td></tr>
-            <tr><td class="num">70</td><td>Расман “ишсиз” (нафақа олаётганлар)</td><td class="val">—</td></tr>
-            <tr><td class="num">71</td><td>Меҳнат мигрантлари сони</td><td class="val">57</td></tr>
-            <tr><td class="num">72</td><td>Меҳнат миграциясига кетган ёшлар</td><td class="val">27</td></tr>
-            <tr><td class="num">73</td><td>Меҳнат миграциясига кетган хотин-қизлар</td><td class="val">14</td></tr>
-            <tr><td class="num">74</td><td>Меҳнат миграциясидан қайтганлар</td><td class="val">12</td></tr>
-            <tr><td class="num">75</td><td>Миграциядан қайтган ёшлар</td><td class="val">2</td></tr>
-            <tr><td class="num">76</td><td>Миграциядан қайтган хотин-қизлар</td><td class="val">5</td></tr>
+        <!-- Login va parolni o'zgartirish -->
+        <div class="admin-section">
+          <h3>5. Login va parolni o‘zgartirish</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Yangi login</label><input id="cfgUser" /></div>
+            <div class="form-group"><label>Yangi parol</label><input id="cfgPass" type="text" /></div>
+          </div>
+          <button class="btn btn-outline" onclick="saveCreds()">Login/parolni saqlash</button>
+          <button class="btn btn-danger btn-sm" style="margin-left:8px" onclick="resetAll()">Boshlang‘ich holatga qaytarish</button>
+          <div id="credMsg" class="msg-ok"></div>
+        </div>
+      </section>
+    </main>
 
-            <tr class="sec-row"><td colspan="3">VI. Ижтимоий-маънавий муҳит</td></tr>
-            <tr><td class="num">77</td><td>Ажримлар сони (2025/2026)</td><td class="val">—</td></tr>
-            <tr><td class="num">78</td><td>Ажрим бўлган оилалардаги фарзандлар</td><td class="val">—</td></tr>
-            <tr><td class="num">79</td><td>Низоли оилалар сони</td><td class="val">9</td></tr>
-            <tr><td class="num">80</td><td>Ажрим ёқасида бўлган оилалар</td><td class="val">7</td></tr>
-            <tr><td class="num">81</td><td>Мунтазам жанжал бўладиган оилалар</td><td class="val">2</td></tr>
-            <tr><td class="num">82</td><td>Ноқобил оилалар</td><td class="val">—</td></tr>
-            <tr><td class="num">83</td><td>Содир этилган жиноятлар (2025/2026)</td><td class="val">4</td></tr>
-            <tr><td class="num">84</td><td>Профилактик ҳисобда турган шахслар</td><td class="val">79</td></tr>
-            <tr><td class="num">85</td><td>Пробация ҳисобида турган шахслар</td><td class="val">9</td></tr>
-            <tr><td class="num">86</td><td>ЖИЭМда жазо ўтаётганлар</td><td class="val">3</td></tr>
-            <tr><td class="num">87</td><td>ЖИЭМда жазо муддатини ўтаб қайтганлар</td><td class="val">5</td></tr>
-            <tr><td class="num">88</td><td>Психотроп моддаларга ружу қўйган шахслар</td><td class="val">—</td></tr>
-            <tr><td class="num">89</td><td>Спиртли ичимликка ружу қўйган шахслар</td><td class="val">2</td></tr>
-
-            <tr class="sec-row"><td colspan="3">VII. Таълим муассасалари</td></tr>
-            <tr><td class="num">90</td><td>Мактабгача таълим муассасалари (боғча)</td><td class="val">2</td></tr>
-            <tr><td class="num">91a</td><td>Давлат боғчалари</td><td class="val">1</td></tr>
-            <tr><td class="num">91b</td><td>Нодавлат боғчалари</td><td class="val">1</td></tr>
-            <tr><td class="num">92</td><td>Умумтаълим мактаблари</td><td class="val">1</td></tr>
-            <tr><td class="num">93</td><td>Давлат мактаблари</td><td class="val">1</td></tr>
-            <tr><td class="num">94</td><td>Нодавлат мактаблари</td><td class="val">—</td></tr>
-            <tr><td class="num">95</td><td>Маҳаллада яшовчи мактаб ўқувчилари</td><td class="val">532</td></tr>
-            <tr><td class="num">96</td><td>Битирувчи синф ўқувчилари</td><td class="val">47</td></tr>
-            <tr><td class="num">97</td><td>Тарбияси “оғир”, дарсларга қатнашмайдиган ўқувчилар</td><td class="val">—</td></tr>
-            <tr><td class="num">101</td><td>Ўрта махсус, касб-ҳунар ўқувчилари</td><td class="val">16</td></tr>
-            <tr><td class="num">102</td><td>Ўрта махсус, касб-ҳунар битирувчилари</td><td class="val">2</td></tr>
-            <tr><td class="num">107</td><td>ОТМ талабалари</td><td class="val">83</td></tr>
-            <tr><td class="num">108</td><td>ОТМ битирувчилари</td><td class="val">12</td></tr>
-
-            <tr class="sec-row"><td colspan="3">VIII. Тиббиёт муассасалари</td></tr>
-            <tr><td class="num">109</td><td>Тиббиёт муассасалари сони</td><td class="val">1</td></tr>
-            <tr><td class="num">110</td><td>ОП, ҚВП</td><td class="val">1</td></tr>
-            <tr><td class="num">111</td><td>Шифохоналар</td><td class="val">—</td></tr>
-            <tr><td class="num">112</td><td>Хусусий тиббиёт муассасалари</td><td class="val">—</td></tr>
-
-            <tr class="sec-row"><td colspan="3">IX. Ҳудуддаги объектлар</td></tr>
-            <tr><td class="num">115</td><td>Футбол майдони</td><td class="val">1</td></tr>
-            <tr><td class="num">116</td><td>Воркаут майдони</td><td class="val">1</td></tr>
-            <tr><td class="num">117</td><td>Жами кутубхона</td><td class="val">1</td></tr>
-            <tr><td class="num">118</td><td>Маҳалла биносидаги кутубхона</td><td class="val">1</td></tr>
-            <tr><td class="num">119</td><td>Тадбиркорлик субъектлари сони</td><td class="val">13</td></tr>
-            <tr><td class="num">120</td><td>Савдо дўконлари</td><td class="val">10</td></tr>
-            <tr><td class="num">122</td><td>Умумий овқатланиш шахобчалари</td><td class="val">1</td></tr>
-            <tr><td class="num">123</td><td>Дорихона</td><td class="val">1</td></tr>
-            <tr><td class="num">125</td><td>Сартарошхона</td><td class="val">2</td></tr>
-            <tr><td class="num">128</td><td>Фермер хўжалиги</td><td class="val">7</td></tr>
-            <tr><td class="num">129</td><td>Деҳқон хўжалиги</td><td class="val">53</td></tr>
-            <tr><td class="num">138</td><td>Қабристон</td><td class="val">1</td></tr>
-
-            <tr class="sec-row"><td colspan="3">X–XIV. Инфратузилма ва бино</td></tr>
-            <tr><td class="num">139</td><td>Жами ички йўллар (км)</td><td class="val">6</td></tr>
-            <tr><td class="num">140</td><td>Асфальт қопламали йўллар (км)</td><td class="val">6</td></tr>
-            <tr><td class="num">149</td><td>Трансформаторлар</td><td class="val">15</td></tr>
-            <tr><td class="num">151</td><td>Электр тармоғи устунлари</td><td class="val">350</td></tr>
-            <tr><td class="num">152</td><td>Яроқсиз симёғочлар</td><td class="val">50</td></tr>
-            <tr><td class="num">153</td><td>Ёғоч устунлар</td><td class="val">45</td></tr>
-            <tr><td class="num">154</td><td>Сув иншооти сони</td><td class="val">2</td></tr>
-            <tr><td class="num">155</td><td>Марказлашган ичимлик суви билан таъминланган хонадонлар</td><td class="val">451</td></tr>
-            <tr><td class="num">156</td><td>Таъмирталаб ичимлик суви тармоғи (км)</td><td class="val">2</td></tr>
-            <tr><td class="num">159</td><td>Табиий газ тармоғига уланган хонадонлар</td><td class="val">—</td></tr>
-            <tr><td class="num">160</td><td>Табиий газ мавжуд бўлмаган хонадонлар</td><td class="val">632</td></tr>
-            <tr><td class="num">161</td><td>Газ баллонга эҳтиёжи мавжуд хонадонлар</td><td class="val">27</td></tr>
-            <tr><td class="num">162</td><td>Кўмирдан фойдаланадиган хонадонлар</td><td class="val">632</td></tr>
-            <tr><td class="num">163</td><td>Кўмир маҳсулотига йиллик эҳтиёж (тонна)</td><td class="val">350</td></tr>
-            <tr><td class="num">164</td><td>Бино балансида сақловчи</td><td class="val">ўз балансида</td></tr>
-            <tr><td class="num">165</td><td>Маҳалла биносининг умумий ҳолати</td><td class="val">таъмирталаб</td></tr>
-            <tr><td class="num">166</td><td>Бино умумий майдони (кв.м.)</td><td class="val">900</td></tr>
-            <tr><td class="num">167</td><td>Қурилишости ер майдони (кв.м.)</td><td class="val">200</td></tr>
-            <tr><td class="num">168</td><td>Хизмат хоналари сони</td><td class="val">4</td></tr>
-            <tr><td class="num">171</td><td>Қуёш панели ўрнатилганлиги</td><td class="val">—</td></tr>
-
-            <tr class="sec-row"><td colspan="3">XV. Кенгаш, комиссиялар ва жамоатчилик тузилмалари</td></tr>
-            <tr><td class="num">172</td><td>Фуқаролар йиғини Кенгаши аъзолари</td><td class="val">15</td></tr>
-            <tr><td class="num">173</td><td>Оилавий қадриятларни мустаҳкамлаш комиссияси</td><td class="val">11</td></tr>
-            <tr><td class="num">174</td><td>Хотин-қизлар билан ишлаш комиссияси</td><td class="val">11</td></tr>
-            <tr><td class="num">175</td><td>Ижтимоий қўллаб-қувватлаш ва жамоатчилик назорати</td><td class="val">9</td></tr>
-            <tr><td class="num">176</td><td>Экология, ободонлаштириш ва кўкаламзорлаштириш</td><td class="val">6</td></tr>
-            <tr><td class="num">177</td><td>Маҳалла назорати гуруҳи</td><td class="val">5</td></tr>
-            <tr><td class="num">178</td><td>“Кексалар маслаҳати” гуруҳи</td><td class="val">3</td></tr>
-            <tr><td class="num">179</td><td>“Ота-оналар университети”</td><td class="val">7</td></tr>
-            <tr><td class="num">180</td><td>“Оқила аёллар” ҳаракати</td><td class="val">9</td></tr>
-            <tr><td class="num">181</td><td>“Аёллар маслаҳат кенгаши”</td><td class="val">9</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <footer>© 2026 Mehnatobod MFY (Toshloq tumani) — Ombor daftari asosida</footer>
+    <footer>© 2026 Mehnatobod MFY (Toshloq tumani) — Ombor daftari asosida</footer>
+  </div>
 
   <script>
+    const STORE_KEY = 'mehnatobod_mfy_data_v2';
+    const CRED_KEY  = 'mehnatobod_mfy_cred_v2';
+    const AUTH_KEY  = 'mehnatobod_mfy_auth_v2';
+
+    const DEFAULT_CRED = { user: 'admin', pass: 'mehnatobod2026' };
+
+    const DEFAULT_DATA = {
+      stats: {
+        pop: '3 256', male: '1 654', female: '1 602',
+        families: '714', homes: '632', land: '121', garden: '48', registry: '72'
+      },
+      streets: [
+        { name: '“Осиё” кўчаси', count: '109', owner: 'Rais' },
+        { name: '“Маъшал” кўчаси', count: '108', owner: 'Hokim yordamchisi' },
+        { name: '“Миришкор” кўчаси', count: '104', owner: 'Xotin-qizlar faoli' },
+        { name: '“Тараннум” кўчаси', count: '64', owner: 'Yoshlar yetakchisi' },
+        { name: '“Хушнуд” кўчаси', count: '109', owner: 'Profilaktika inspektori' },
+        { name: '“Райхон” кўчаси', count: '41', owner: 'Soliq inspektori' }
+      ],
+      team: [
+        { title: '1. Маҳалла раиси — Махкамов Абдусаттор Эгамбердиевич', phone: '+99877-008-07-80', meta: '1980 йил, Тошлоқ тумани · Тайинланган: 27.12.2025 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 46-уй · Ko‘cha: “Осиё” (109)' },
+        { title: '2. Ҳоким ёрдамчиси — Авазхўжаев Фаррух Нормаджон ўғли', phone: '+99833-425-13-13', meta: '1998 йил, Тошлоқ тумани · Тайинланган: 19.04.2025 й. · Манзил: “Чек” МФЙ, Истиқбол 2-тор кўчаси, 3-уй · Ko‘cha: “Маъшал” (108)' },
+        { title: '3. Хотин-қизлар фаоли — Мирзакаримова Қундузхон Машрабовна', phone: '+99899-408-72-25', meta: '1971 йил, Тошлоқ тумани · Тайинланган: 03.09.2022 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 26-уй · Ko‘cha: “Миришкор” (104)' },
+        { title: '4. Ёшлар етакчиси — Ўсаралиев Жамшидбек Хомидович', phone: '+99899-644-58-93', meta: '1991 йил, Тошлоқ тумани · Тайинланган: 19.01.2022 й. · Манзил: Мехнатобод МФЙ, Миришкор кўчаси, 65-уй · Ko‘cha: “Тараннум” (64)' },
+        { title: '5. Профилактика инспектори — Мамажонов Фаррухбек Ботиржон ўғли', phone: '+99877-375-23-23', meta: '1991 йил, Тошлоқ тумани · Тайинланган: 28.03.2020 й. · Манзил: Фарғона шаҳар · Ko‘cha: “Хушнуд” (109)' },
+        { title: '6. Ижтимоий ходим — Алиқулова Гулноза Азимжоновна', phone: '+99899-787-60-73', meta: '1973 йил, Тошлоқ тумани · Тайинланган (hujjatda): 16.12.1924 й. · Манзил: “Найманбўстон” МФЙ, Катта кўчаси, 54-уй' },
+        { title: '7. Солиқ инспектори — Рустамов Ойбек Рустам ўғли', phone: '+99890-835-98-99', meta: 'Фар-она туман · Тайинланган: 08.11.2025 й. · Манзил: Фар-она тумани, “Зилол” МФЙ, Мустақиллик кўчаси, 363-уй · Ko‘cha: “Райхон” (41)' }
+      ],
+      balance: [
+        { sec: 'I. Маҳалла ҳақида умумий маълумот' },
+        { n: '1', k: 'Маҳалла ташкил топган йили', v: '—' },
+        { n: '2', k: 'Умумий ер майдони (гектар)', v: '121' },
+        { n: '3', k: 'Ихтисослашуви (драйвери)', v: 'Қишлоқ хўжалик ва чорвачилик' },
+        { n: '5', k: 'Кўчалар сони (а+б+с)', v: '6' },
+        { n: '9', k: 'Якка тартибдаги уйлар сони', v: '632' },
+        { n: '11', k: 'Хонадонлар сони', v: '632' },
+        { n: '13', k: 'Оилалар сони', v: '714' },
+        { n: '16', k: 'Томорқаси бор хонадонлар сони', v: '632' },
+        { n: '17', k: 'Умумий томорқа майдони (га)', v: '48' },
+        { n: '18', k: 'Томорқадан 3 марта ҳосил оладиган хонадонлар сони', v: '125' },
+        { n: '20', k: 'Ижара асосида олинган ерлари бор хонадонлар', v: '225' },
+        { n: '22', k: '2026 йил кўчат экиш режаси (жами)', v: '2500' },
+        { sec: 'II. Демографик кўрсаткичлар' },
+        { n: '25', k: 'Аҳоли сони', v: '3256' },
+        { n: '26', k: 'Эркаклар', v: '1654' },
+        { n: '27', k: 'Аёллар', v: '1602' },
+        { n: '28', k: 'Мактаб ёшигача бўлган болалар (0–6 ёш)', v: '283' },
+        { n: '29', k: 'Вояга етмаганлар (0–18 ёш)', v: '846' },
+        { n: '30', k: 'Ёшлар (14–30 ёш)', v: '842' },
+        { n: '31', k: 'Кексалар (60 ёш ва ундан катталар)', v: '619' },
+        { sec: 'III. Аҳолининг этник таркиби (жами 3256)' },
+        { n: '32', k: 'Ўзбек', v: '3246' },
+        { n: '34', k: 'Рус', v: '2' },
+        { n: '35', k: 'Қирғиз', v: '3' },
+        { n: '39', k: 'Татар', v: '5' },
+        { sec: 'IV. Аҳолининг ижтимоий ҳолати' },
+        { n: '43', k: 'Пенсионерлар', v: '532' },
+        { n: '44', k: 'Шундан, аёл пенсионерлар', v: '318' },
+        { n: '45', k: 'Боқувчисини йўқотган оилалар', v: '21' },
+        { n: '50', k: 'Ногиронлиги бор фуқаролар (1, 2, 3-гуруҳ)', v: '74' },
+        { n: '55', k: '“Ёшлар дафтари”га киритилган ёшлар', v: '8' },
+        { n: '56', k: 'Эҳтиёжманд “Уникал” оилалар сони', v: '18' },
+        { n: '58', k: 'Жами реестрлардаги оилалар сони (а+б)', v: '72' },
+        { n: '60', k: 'а) “Ижтимоий ҳимоя ягона реестри”даги оилалар', v: '42' },
+        { n: '62', k: 'б) “Камбағал оилалар реестри”даги оилалар', v: '30' },
+        { sec: 'V. Аҳоли бандлиги' },
+        { n: '67', k: 'Ишсизлар', v: '23' },
+        { n: '68', k: 'Ишсиз ёшлар', v: '5' },
+        { n: '69', k: 'Ишсиз хотин-қизлар', v: '18' },
+        { n: '71', k: 'Меҳнат мигрантлари сони', v: '57' },
+        { n: '74', k: 'Меҳнат миграциясидан қайтганлар', v: '12' },
+        { sec: 'VI–XV. Бошқа кўрсаткичлар' },
+        { n: '79', k: 'Низоли оилалар сони', v: '9' },
+        { n: '83', k: 'Содир этилган жиноятлар (2025/2026)', v: '4' },
+        { n: '90', k: 'Мактабгача таълим муассасалари (боғча)', v: '2' },
+        { n: '92', k: 'Умумтаълим мактаблари', v: '1' },
+        { n: '109', k: 'Тиббиёт муассасалари (ОП/ҚВП)', v: '1' },
+        { n: '139', k: 'Жами ички йўллар (км)', v: '6' },
+        { n: '149', k: 'Трансформаторлар', v: '15' },
+        { n: '155', k: 'Марказлашган ичимлик суви билан таъминланган хонадонлар', v: '451' },
+        { n: '160', k: 'Табиий газ мавжуд бўлмаган хонадонлар', v: '632' },
+        { n: '162', k: 'Кўмирдан фойдаланадиган хонадонлар', v: '632' },
+        { n: '172', k: 'Фуқаролар йиғини Кенгаши аъзолари', v: '15' }
+      ]
+    };
+
+    function getCreds() {
+      return JSON.parse(localStorage.getItem(CRED_KEY)) || DEFAULT_CRED;
+    }
+    function getData() {
+      return JSON.parse(localStorage.getItem(STORE_KEY)) || structuredClone(DEFAULT_DATA);
+    }
+    function saveData(d) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(d));
+    }
+
+    function doLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const c = getCreds();
+      if (u === c.user && p === c.pass) {
+        sessionStorage.setItem(AUTH_KEY, '1');
+        showApp();
+      } else {
+        document.getElementById('loginErr').textContent = 'Login yoki parol noto‘g‘ri!';
+      }
+    }
+    function logout() {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('loginPass').value = '';
+    }
+    function showApp() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      renderAll();
+    }
+
     function openPanel(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
     }
-    function filterBalance() {
-      const q = document.getElementById('balSearch').value.toLowerCase().trim();
-      document.querySelectorAll('#balTable tbody tr').forEach(tr => {
-        if (tr.classList.contains('sec-row')) return;
-        tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
-      });
-    }
-  </script>
-</body>
-</html>
+
+    function renderAll() {
+      const d = getData();
+      const s = d.stats;
+      document.getElementById('statsBar').innerHTML = `
+        <div class="stat"><strong>${s.pop}</strong><span>Aholi (${s.male} E / ${s.female} A)</span></div>
+        <div class="stat"><strong>${s.families}</strong><span>Oilalar soni</span></div>
+        <div class="stat"><strong>${s.homes}</strong><span>Xonadonlar / tomorqa</span></div>
+        <div class="stat"><strong>${s.land} ga</strong><span>Umumiy yer (${s.garden} ga tomorqa)</span></div>
+        <div class="stat"><strong>${s.registry}</strong><span>Reyestrdagi oilalar</span></div>
+      `;
+
+      document.getElementById('streetsList').innerHTML = d.streets.map((st, i) => `
+        <div class="street-card">
+          <div><strong>${st.name}</strong><span>${st.count} ta xonadon · ${st.owner}</span></div>
+          <button class="btn btn-danger btn-sm" title="O‘chirish" onclick="delStreet(${i})">✕</button>
+        </div>
+      `).join('');
+
+      document.getElementById('teamList').innerHTML = d.team.map((m, i) => `
+        <div class="member-card">
+          <div class="member-top">
+            <span class="role">${m.title}</span>
+            <div>
+              <strong style="margin-right:8px">${m.phone}</strong>
+              <button class="btn btn-danger btn-sm" onclick="delMember(${i})">O‘chirish</button>
+            </div>
+          </div>
+          <div class="meta">${m.meta}</div>
+        </div>
+      `).join('');
